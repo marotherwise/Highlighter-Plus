@@ -12,6 +12,8 @@ I made this because I wanted a highlighter that does one thing well. You select 
 
 Highlight a line, refresh the page, and find it again in **All highlights**.
 
+https://github.com/user-attachments/assets/45f398a9-5f56-4741-a1ad-c5e96a11704e
+
 ## What it does
 
 | | |
