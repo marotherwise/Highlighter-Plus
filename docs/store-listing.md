@@ -1,4 +1,4 @@
-﻿# Chrome Web Store submission sheet: Highlighter Plus v1.2.0
+# Chrome Web Store submission sheet: Highlighter Plus v1.2.0
 
 Copy each field into the Developer Dashboard as written. Every claim here matches `src/manifest.json` and `privacy-policy.html`. If you change one, change the others.
 
