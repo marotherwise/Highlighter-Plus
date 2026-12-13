@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Highlighter Plus</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+
+  <style>
+    @font-face {
+      font-family: 'Noto Sans';
+      src: url('../fonts/NotoSans-Regular.woff2') format('woff2');
+      font-weight: 400;
+    }
+    @font-face {
+      font-family: 'Noto Sans';
+      src: url('../fonts/NotoSans-Medium.woff2') format('woff2');
+      font-weight: 500;
+    }
+    @font-face {
+      font-family: 'Noto Sans';
+      src: url('../fonts/NotoSans-Bold.woff2') format('woff2');
+      font-weight: 700;
+    }
+
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --text: #18181b;
+      --muted: #71717a;
+      --line: #e4e4e7;
+      --hover: #f4f4f5;
+      --accent: #6d5ae6;
+      --accent-hover: #5b48d6;
+      --button: #6d5ae6;
+      --button-hover: #5b48d6;
+      --danger: #dc2626;
+
+      --yellow: #fcd34d;
+      --green: #6ee7a0;
+      --blue: #7cc4fa;
+      --pink: #f9a8d4;
+      --purple: #c4b5fd;
+      --strike: #dc2626;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #18181b;
+        --surface: #232326;
+        --text: #f4f4f5;
+        --muted: #a1a1aa;
+        --line: #33333a;
+        --hover: #2c2c31;
+        --accent: #8b7cf6;
+        --accent-hover: #9d90f8;
+        --button: #6d5ae6;
+        --button-hover: #7a68ee;
+        --danger: #f87171;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      width: 340px;
+      height: 480px;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      color: var(--text);
+      font: 13px/1.5 'Noto Sans', system-ui, -apple-system, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 16px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header img { width: 20px; height: 20px; }
+
+    .header h1 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .count {
+      margin-left: auto;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* List */
+    .content {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .highlight-list {
+      height: 100%;
+      overflow-y: auto;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .highlight-list:focus-visible { outline: none; }
+
+    .highlight-list::-webkit-scrollbar { width: 8px; }
+    .highlight-list::-webkit-scrollbar-thumb {
+      background: var(--line);
+      border: 2px solid var(--bg);
+      border-radius: 8px;
+    }
+
+    .highlight-item {
+      position: relative;
+      display: flex;
+      gap: 10px;
+      padding: 10px 10px 8px 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      transition: border-color 0.15s;
+    }
+
+    .highlight-item:hover { border-color: color-mix(in srgb, var(--line), var(--text) 15%); }
+
+    /* Color bar on the left of each item */
+    .highlight-item::before {
+      content: '';
+      flex: 0 0 3px;
+      border-radius: 3px;
+      background: var(--mark, var(--yellow));
+    }
+
+    .highlight-item[data-color="yellow"] { --mark: var(--yellow); }
+    .highlight-item[data-color="green"] { --mark: var(--green); }
+    .highlight-item[data-color="blue"] { --mark: var(--blue); }
+    .highlight-item[data-color="pink"] { --mark: var(--pink); }
+    .highlight-item[data-color="purple"] { --mark: var(--purple); }
+    .highlight-item[data-color="strike"] { --mark: var(--strike); }
+
+    .highlight-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .highlight-text {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+      unicode-bidi: plaintext;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .highlight-item[data-color="strike"] .highlight-text {
+      text-decoration: line-through;
+      text-decoration-color: var(--strike);
+      text-decoration-thickness: 2px;
+    }
+
+    .highlight-meta {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .delete-btn {
+      all: unset;
+      flex-shrink: 0;
+      align-self: flex-start;
+      display: grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      margin: -3px -2px 0 0;
+      border-radius: 6px;
+      color: var(--muted);
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 0.15s, background-color 0.15s, color 0.15s;
+    }
+
+    .highlight-item:hover .delete-btn,
+    .delete-btn:focus-visible { opacity: 1; }
+    .delete-btn:hover { background: var(--hover); color: var(--danger); }
+    .delete-btn:focus-visible { outline: 2px solid var(--accent); }
+
+    /* Empty and restricted states */
+    .empty-state {
+      margin: auto;
+      padding: 24px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .empty-state svg { color: var(--line); margin-bottom: 8px; }
+
+    .empty-state p { margin: 0; }
+
+    .empty-state p:first-of-type {
+      color: var(--text);
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    /* Loading */
+    .loading-state {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background: var(--bg);
+    }
+
+    .spinner {
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--line);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .hidden { display: none !important; }
+
+    /* Footer */
+    .footer {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 16px;
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+    }
+
+    .footer-link {
+      color: var(--muted);
+      font-size: 12px;
+      text-decoration: none;
+    }
+
+    .footer-link:hover { color: var(--text); text-decoration: underline; }
+
+    .export-btn {
+      all: unset;
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--button);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s;
+    }
+
+    .export-btn:hover:not(:disabled) { background: var(--button-hover); }
+    .export-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .export-btn:disabled { opacity: 0.4; cursor: default; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <img src="../icons/icon48.png" alt="">
+    <h1>Highlighter Plus</h1>
+    <span class="count" id="highlightCount"></span>
+  </header>
+
+  <main class="content">
+    <div id="loading-state" class="loading-state hidden">
+      <div class="spinner"></div>
+    </div>
+    <div class="highlight-list" id="highlightList" role="list" aria-label="Highlights on this page" tabindex="0"></div>
+  </main>
+
+  <footer class="footer">
+    <a href="../feedback.html" target="_blank" class="footer-link">Feedback</a>
+    <a href="../privacy-policy.html" target="_blank" class="footer-link">Privacy</a>
+    <button type="button" id="copyMarkdown" class="export-btn" title="Copy this page's highlights as Markdown" disabled>
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
+      <span>Copy as Markdown</span>
+    </button>
+  </footer>
+
+  <script src="../shared/url.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

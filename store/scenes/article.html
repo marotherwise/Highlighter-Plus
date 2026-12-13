@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Reading with a pencil</title>
+<style>
+  html { background: #fffdf9; }
+  body {
+    margin: 0;
+    font: 19px/1.72 Georgia, "Times New Roman", serif;
+    color: #26241f;
+  }
+  .site {
+    display: flex; align-items: center; justify-content: space-between;
+    max-width: 680px; margin: 0 auto; padding: 22px 0 0;
+    font: 500 13px/1 "Segoe UI", system-ui, sans-serif; letter-spacing: .04em;
+    color: #8a8478; text-transform: uppercase;
+  }
+  .site b { color: #26241f; letter-spacing: .12em; }
+  article { max-width: 680px; margin: 0 auto; padding: 34px 0 420px; }
+  .kicker { font: 600 12px/1 "Segoe UI", system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #b4532a; margin: 0 0 14px; }
+  h1 { font-weight: normal; font-size: 44px; line-height: 1.12; margin: 0 0 14px; letter-spacing: -.01em; }
+  .dek { font-size: 20px; color: #6b665c; font-style: italic; margin: 0 0 18px; }
+  .by { font: 13px/1 "Segoe UI", system-ui, sans-serif; color: #8a8478; margin: 0 0 30px; padding-bottom: 26px; border-bottom: 1px solid #ebe6dc; }
+  p { margin: 0 0 22px; }
+  ::selection { background: rgba(59, 130, 246, .28); }
+</style>
+</head>
+<body>
+<div class="site"><b>Margins</b><span>Essays · Notes · About</span></div>
+<article>
+  <p class="kicker">Essay</p>
+  <h1>Reading with a pencil</h1>
+  <p class="dek">Why the books we remember are the ones we wrote in.</p>
+  <p class="by">8 min read</p>
+  <p>Most of what we read slips away within a week. Not because it was dull, but because we read it the way we scroll: quickly, and without leaving a trace. The pages we remember are usually the ones we argued with.</p>
+  <p>A mark in the margin is a small decision. It says this matters, or this is wrong, or come back to this. Making that decision forces you to slow down for a second, and that second is often where understanding happens.</p>
+  <p>Old habits still work on a screen. Some readers keep a strict system: one color for ideas, another for evidence, a third for questions they want to follow up. Others mark only the single sentence on a page that they would want to quote to a friend.</p>
+  <p>It also helps to cross things out. Striking through a claim you no longer believe is a record of having changed your mind, which is worth more than the claim ever was.</p>
+  <p>The point is not to collect highlights. The point is to read in a way that leaves you different at the end of the page than you were at the start.</p>
+</article>
+
+<script>
+  // chrome.* stub so the real content script runs here. Storage and messages are shared
+  // with the scene page, so the real popup can read what this page saved.
+  const T = window.top;
+  T.__hpStore = T.__hpStore || {};
+  window.chrome = {
+    runtime: { id: 'demo', lastError: null, getURL: p => p,
+      onMessage: { addListener: fn => { T.__hpListener = fn; } } },
+    storage: { local: {
+      get(keys) { if (typeof keys === 'string') keys = [keys];
+        const r = {}; for (const k of keys) if (k in T.__hpStore) r[k] = JSON.parse(JSON.stringify(T.__hpStore[k]));
+        return Promise.resolve(r); },
+      set(obj) { Object.assign(T.__hpStore, JSON.parse(JSON.stringify(obj))); return Promise.resolve(); }
+    } }
+  };
+</script>
+<script src="/src/shared/url.js"></script>
+<script src="/src/content/content.js"></script>
+<script>
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+  // Select the first occurrence of text inside one text node
+  function rangeFor(text) {
+    const walker = document.createTreeWalker(document.querySelector('article'), NodeFilter.SHOW_TEXT);
+    for (let n; (n = walker.nextNode());) {
+      const i = n.data.indexOf(text);
+      if (i >= 0) { const r = document.createRange(); r.setStart(n, i); r.setEnd(n, i + text.length); return r; }
+    }
+    throw new Error('not found: ' + text);
+  }
+  // Select text and fire the mouseup a real mouse selection ends with
+  function select(text) {
+    const sel = getSelection(); sel.removeAllRanges();
+    const range = rangeFor(text); sel.addRange(range);
+    const rect = range.getBoundingClientRect();
+    document.dispatchEvent(new MouseEvent('mouseup', { bubbles: true, button: 0, clientX: rect.right, clientY: rect.bottom }));
+  }
+  // Scroll so an element sits at the given height in the window
+  function scrollToText(text, y) {
+    window.scrollTo(0, rangeFor(text).getBoundingClientRect().top + scrollY - y);
+  }
+  const shadow = () => document.querySelector('hp-toolbars').shadowRoot;
+
+  // Highlight through the extension's own toolbar button
+  async function mark(text, color) {
+    select(text);
+    shadow().querySelector(`.hp-toolbar:not(.hp-menu) [data-hp-color="${color}"]`).click();
+    getSelection().removeAllRanges();
+    await sleep(30);
+  }
+
+  window.__demo = async scene => {
+    await sleep(300);
+    await mark('The pages we remember are usually the ones we argued with.', 'yellow');
+    await mark('that second is often where understanding happens', 'green');
+    await mark('one color for ideas, another for evidence, a third for questions', 'blue');
+    await mark('the single sentence on a page that they would want to quote to a friend', 'pink');
+    await mark('which is worth more than the claim ever was', 'purple');
+    await mark('Most of what we read slips away within a week.', 'strike');
+
+    if (scene === 'select') {
+      scrollToText('Most of what we read', 30);
+      await sleep(50);
+      select('It says this matters, or this is wrong, or come back to this.');
+    }
+    if (scene === 'menu') {
+      scrollToText('Most of what we read', 30);
+      await sleep(50);
+      const target = document.querySelector('.hp-highlight-green');
+      const rect = target.getBoundingClientRect();
+      target.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true, button: 2, clientX: rect.left + 20, clientY: rect.top + 10 }));
+    }
+    if (scene === 'context') {
+      scrollToText('A mark in the margin', 40);
+      await sleep(50);
+      select('Old habits still work on a screen.');
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    }
+  };
+</script>
+</body>
+</html>

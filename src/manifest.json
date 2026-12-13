@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "Highlighter Plus",
+  "version": "1.1.0",
+  "description": "Highlight text on any web page in five colors or strikethrough. Highlights stay on your device and return when you come back.",
+  "minimum_chrome_version": "102",
+  "homepage_url": "https://github.com/marotherwise/Highlighter-Plus",
+  "icons": {
+    "128": "icons/icon128.png",
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png"
+  },
+  "action": {
+    "default_icon": {
+      "128": "icons/icon128.png",
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    },
+    "default_popup": "popup/popup.html"
+  },
+  "background": {
+    "service_worker": "background/background.js"
+  },
+  "content_scripts": [
+    {
+      "js": [
+        "shared/url.js",
+        "content/content.js"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ],
+  "permissions": [
+    "storage",
+    "contextMenus",
+    "scripting",
+    "activeTab"
+  ],
+  "commands": {
+    "highlight-selection": {
+      "suggested_key": {
+        "default": "Alt+Shift+H"
+      },
+      "description": "Highlight selected text in the last color used"
+    }
+  }
+}

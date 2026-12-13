@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Scene</title>
+<style>
+  @font-face { font-family: 'Noto Sans'; src: url('/src/fonts/NotoSans-Regular.woff2') format('woff2'); font-weight: 400; }
+  @font-face { font-family: 'Noto Sans'; src: url('/src/fonts/NotoSans-Medium.woff2') format('woff2'); font-weight: 500; }
+  @font-face { font-family: 'Noto Sans'; src: url('/src/fonts/NotoSans-Bold.woff2') format('woff2'); font-weight: 700; }
+
+  html, body { margin: 0; width: 1280px; height: 800px; overflow: hidden; }
+  body {
+    position: relative;
+    background: #efebe3;
+    font-family: 'Noto Sans', 'Segoe UI', sans-serif;
+    color: #18181b;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .caption { position: absolute; left: 80px; top: 50px; right: 80px; }
+  .caption h1 { margin: 0; font-size: 38px; line-height: 1.15; font-weight: 700; letter-spacing: -.02em; }
+  .caption p { margin: 12px 0 0; font-size: 18px; color: #5f5d58; }
+  .caption mark { background: rgba(252, 211, 77, .55); color: inherit; border-radius: 3px; padding: 0 2px; }
+  kbd {
+    display: inline-block; min-width: 26px; padding: 2px 8px; margin: 0 1px;
+    font: 500 14px/20px 'Noto Sans', sans-serif; text-align: center; color: #18181b;
+    background: #fff; border-radius: 6px; box-shadow: 0 0 0 1px #d8d3c8, 0 2px 0 #d8d3c8;
+  }
+
+  .brand { position: absolute; right: 80px; top: 60px; display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; }
+  .brand img { width: 30px; height: 30px; }
+
+  .window {
+    position: absolute; left: 80px; top: 180px; width: 1120px; height: 720px;
+    background: #fffdf9; border-radius: 14px; overflow: hidden;
+    box-shadow: 0 0 0 1px rgba(24, 24, 27, .08), 0 24px 60px -12px rgba(60, 45, 20, .28), 0 8px 18px -8px rgba(60, 45, 20, .18);
+  }
+  .bar {
+    height: 46px; display: flex; align-items: center; gap: 14px; padding: 0 14px 0 18px;
+    background: #f7f5f1; border-bottom: 1px solid #e7e2d8;
+  }
+  .dots { display: flex; gap: 8px; }
+  .dots i { width: 12px; height: 12px; border-radius: 50%; background: #dcd7cd; }
+  .url {
+    flex: 1; height: 30px; display: flex; align-items: center; padding: 0 14px; border-radius: 15px;
+    background: #fff; box-shadow: inset 0 0 0 1px #e7e2d8; font-size: 13.5px; color: #3f3e3a;
+  }
+  .url span { color: #9a958b; }
+  .ext { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 8px; }
+  .ext img { width: 18px; height: 18px; }
+  .ext.on { background: #e6e1f8; }
+  iframe.page { display: block; width: 1120px; height: 674px; border: 0; }
+
+  .popup {
+    position: absolute; top: 220px; right: 86px; width: 340px; border: 0; border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 0 0 1px rgba(24, 24, 27, .1), 0 18px 44px -10px rgba(24, 24, 27, .35), 0 4px 12px -4px rgba(24, 24, 27, .18);
+  }
+
+  /* Drawn right-click menu, like the browser's own */
+  .menu {
+    position: absolute; min-width: 236px; padding: 6px 0; background: #fff; border-radius: 8px;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, .1), 0 12px 32px -6px rgba(0, 0, 0, .28);
+    font: 13.5px/1 'Segoe UI', system-ui, sans-serif; color: #1f1f1f;
+  }
+  .menu div.item { display: flex; align-items: center; gap: 10px; height: 32px; padding: 0 14px 0 14px; }
+  .menu .ic { width: 16px; height: 16px; display: grid; place-items: center; }
+  .menu .ic img { width: 16px; height: 16px; }
+  .menu .grow { flex: 1; }
+  .menu .muted { color: #8a8a8a; }
+  .menu hr { border: 0; border-top: 1px solid #e8e8e8; margin: 6px 0; }
+  .menu .item.active { background: #ebe8fb; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
+  .chev { color: #555; }
+</style>
+</head>
+<body>
+  <div class="caption"><h1 id="title"></h1><p id="sub"></p></div>
+  <div class="brand"><img src="/src/icons/icon128.png" alt="">Highlighter Plus</div>
+  <div class="window">
+    <div class="bar">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <div class="url">example.com<span>/essays/reading-with-a-pencil</span></div>
+      <div class="ext" id="ext"><img src="/src/icons/icon48.png" alt=""></div>
+    </div>
+    <iframe class="page" id="page" src="article.html"></iframe>
+  </div>
+
+<script>
+  const q = new URLSearchParams(location.search);
+  const scene = q.get('scene') || 'select';
+  const COPY = {
+    select: ['Highlight anything you read.', 'Select text, then pick one of five colors, or strike it through.'],
+    menu: ['Change your mind any time.', 'Right-click a highlight to change its color, copy it or delete it.'],
+    popup: ['Every highlight on the page, in one list.', 'Click the toolbar icon to see them, delete them, or copy them all as Markdown.'],
+    context: ['Right-click, or use the keyboard.', 'Highlight from the right-click menu, or press <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>H</kbd> to use your last color.']
+  };
+  document.getElementById('title').textContent = COPY[scene][0];
+  document.getElementById('sub').innerHTML = COPY[scene][1];
+
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const frame = document.getElementById('page');
+
+  frame.addEventListener('load', async () => {
+    await frame.contentWindow.__demo(scene);
+    await sleep(200);
+    if (scene === 'popup') await openPopup();
+    if (scene === 'context') drawContextMenu();
+    document.title = 'ready';
+  });
+
+  // The real popup page, with a chrome.* stub that reads the article's storage
+  async function openPopup() {
+    document.getElementById('ext').classList.add('on');
+    const page = frame.contentWindow;
+    window.__popupChrome = {
+      runtime: { getManifest: () => ({ version: '1.1.0' }), getURL: p => p },
+      tabs: {
+        query: async () => [{ id: 1, url: page.location.href, title: page.document.title }],
+        sendMessage: (id, msg) => new Promise(res => window.__hpListener(msg, {}, res))
+      },
+      scripting: { executeScript: async () => [] },
+      storage: { local: {
+        get: async k => { const keys = typeof k === 'string' ? [k] : k; const r = {};
+          for (const key of keys) if (key in window.__hpStore) r[key] = JSON.parse(JSON.stringify(window.__hpStore[key])); return r; },
+        set: async o => { Object.assign(window.__hpStore, o); }
+      } }
+    };
+    let html = await (await fetch('/src/popup/popup.html')).text();
+    html = html.replace('<head>', '<head><base href="/src/popup/"><script>window.chrome = parent.__popupChrome;<\/script>');
+    const pop = document.createElement('iframe');
+    pop.className = 'popup';
+    pop.srcdoc = html;
+    document.body.appendChild(pop);
+    await new Promise(r => pop.addEventListener('load', r));
+    await sleep(600);
+    pop.style.height = pop.contentDocument.documentElement.scrollHeight + 'px';
+  }
+
+  function drawContextMenu() {
+    const page = frame.contentWindow;
+    const rect = page.getSelection().getRangeAt(0).getBoundingClientRect();
+    const box = frame.getBoundingClientRect();
+    const x = box.left + rect.left + 40, y = box.top + rect.bottom + 4;
+    const colors = [['Yellow', '#fcd34d'], ['Green', '#6ee7a0'], ['Blue', '#7cc4fa'], ['Pink', '#f9a8d4'], ['Purple', '#c4b5fd']];
+
+    const menu = document.createElement('div');
+    menu.className = 'menu';
+    menu.style.left = x + 'px'; menu.style.top = y + 'px';
+    menu.innerHTML = `
+      <div class="item"><span class="ic"></span><span class="grow">Copy</span><span class="muted">Ctrl+C</span></div>
+      <div class="item"><span class="ic"></span><span class="grow">Copy link to highlight</span></div>
+      <hr>
+      <div class="item active"><span class="ic"><img src="/src/icons/icon16.png" alt=""></span><span class="grow">Highlight</span><span class="chev">›</span></div>
+      <hr>
+      <div class="item"><span class="ic"></span><span class="grow">Print…</span><span class="muted">Ctrl+P</span></div>
+      <div class="item"><span class="ic"></span><span class="grow">Inspect</span></div>`;
+    document.body.appendChild(menu);
+
+    const sub = document.createElement('div');
+    sub.className = 'menu';
+    const active = menu.querySelector('.active').getBoundingClientRect();
+    sub.style.left = (active.right + 2) + 'px'; sub.style.top = (active.top - 6) + 'px';
+    sub.style.minWidth = '178px';
+    sub.innerHTML = colors.map(([n, c], i) =>
+      `<div class="item${i === 0 ? ' active' : ''}"><span class="ic"><span class="dot" style="background:${c}"></span></span><span class="grow">${n}</span></div>`).join('') +
+      `<div class="item"><span class="ic" style="color:#dc2626;font-weight:700;text-decoration:line-through;font-family:Georgia,serif">S</span><span class="grow">Strikethrough</span></div>`;
+    document.body.appendChild(sub);
+  }
+</script>
+</body>
+</html>

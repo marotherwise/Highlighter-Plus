@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Promo</title>
+<style>
+  @font-face { font-family: 'Noto Sans'; src: url('/src/fonts/NotoSans-Regular.woff2') format('woff2'); font-weight: 400; }
+  @font-face { font-family: 'Noto Sans'; src: url('/src/fonts/NotoSans-Bold.woff2') format('woff2'); font-weight: 700; }
+  html, body { margin: 0; overflow: hidden; }
+  body {
+    position: relative; background: #efebe3; color: #18181b;
+    font-family: 'Noto Sans', 'Segoe UI', sans-serif; -webkit-font-smoothing: antialiased;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+  .headline { font-family: Georgia, 'Times New Roman', serif; font-weight: normal; letter-spacing: -.01em; margin: 0; }
+  .hl { border-radius: 3px; padding: 0 .08em; background: rgba(252, 211, 77, .6); }
+
+  /* Copy of the extension's selection toolbar */
+  .bar {
+    display: inline-flex; align-items: center; gap: 2px; padding: 4px; background: #fff; border-radius: 999px;
+    box-shadow: 0 0 0 1px rgba(0,0,0,.06), 0 6px 20px rgba(0,0,0,.14), 0 1px 3px rgba(0,0,0,.08);
+  }
+  .bar i { width: 28px; height: 28px; display: grid; place-items: center; color: #3f3f46; }
+  .bar i::before { content: ''; width: 18px; height: 18px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
+  .bar i.k::before { display: none; }
+  .bar b { width: 1px; height: 18px; margin: 0 3px; background: rgba(0,0,0,.1); }
+
+  /* 440 x 280 small tile */
+  body.small { width: 440px; height: 280px; }
+  .small .brand { position: absolute; left: 32px; top: 28px; font-size: 17px; }
+  .small .brand img { width: 30px; height: 30px; }
+  .small .headline { position: absolute; left: 32px; top: 84px; font-size: 38px; line-height: 1.2; }
+  .small .bar { position: absolute; left: 32px; bottom: 28px; }
+
+  /* 1400 x 560 marquee */
+  body.marquee { width: 1400px; height: 560px; }
+  .marquee .brand { position: absolute; left: 96px; top: 82px; font-size: 22px; gap: 12px; }
+  .marquee .brand img { width: 40px; height: 40px; }
+  .marquee .headline { position: absolute; left: 96px; top: 176px; font-size: 54px; line-height: 1.16; }
+  .marquee .sub { position: absolute; left: 98px; top: 336px; width: 470px; margin: 0; font-size: 19px; line-height: 1.5; color: #5f5d58; }
+  .marquee .bar { position: absolute; left: 96px; top: 438px; }
+  .marquee .win {
+    position: absolute; left: 690px; top: 72px; width: 1120px; height: 620px; border-radius: 14px; overflow: hidden;
+    box-shadow: 0 0 0 1px rgba(24,24,27,.08), 0 24px 60px -12px rgba(60,45,20,.28), 0 8px 18px -8px rgba(60,45,20,.18);
+  }
+  /* The browser window from screenshot 1 (it sits at 80,180 in that image) */
+  .marquee .win img { position: absolute; left: -80px; top: -180px; }
+</style>
+</head>
+<body>
+<script>
+  const size = new URLSearchParams(location.search).get('size') || 'small';
+  document.body.className = size;
+  const bar = `<div class="bar"><i style="--c:#fcd34d"></i><i style="--c:#6ee7a0"></i><i style="--c:#7cc4fa"></i><i style="--c:#f9a8d4"></i><i style="--c:#c4b5fd"></i><b></b><i class="k"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 5.5c-.8-1-2.2-1.5-4-1.5-2.5 0-4.2 1.2-4.2 3.1 0 1 .5 1.8 1.5 2.4"/><path d="M8 18c.9 1.3 2.4 2 4.3 2 2.6 0 4.5-1.3 4.5-3.4 0-.9-.3-1.6-.9-2.2"/><path d="M4 12h16"/></svg></i></div>`;
+  const brand = `<div class="brand"><img src="/src/icons/icon128.png" alt="">Highlighter Plus</div>`;
+  const headline = `<h1 class="headline">Mark what <span class="hl">matters</span><br>on any page.</h1>`;
+  document.body.insertAdjacentHTML('beforeend', size === 'small'
+    ? brand + headline + bar
+    : `${brand}${headline}
+       <p class="sub">Five colors and strikethrough. Saved on your device, and back when you return.</p>
+       <div class="win"><img src="../screenshot-1-highlight.png" alt=""></div>`);
+  Promise.all([document.fonts.ready, ...[...document.images].map(i => i.decode())]).then(() => { document.title = 'ready'; });
+</script>
+</body>
+</html>

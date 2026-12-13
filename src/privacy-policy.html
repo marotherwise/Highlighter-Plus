@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Privacy Policy - Highlighter Plus</title>
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --text: #18181b;
+      --muted: #52525b;
+      --line: #e4e4e7;
+      --accent: #5b48d6;
+      --note: #f4f2ff;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #18181b;
+        --surface: #232326;
+        --text: #f4f4f5;
+        --muted: #a1a1aa;
+        --line: #33333a;
+        --accent: #a497f9;
+        --note: #2a2740;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 48px 20px 64px;
+      background: var(--bg);
+      color: var(--text);
+      font: 15px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 40px 44px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 16px 12px 40px; }
+      main { padding: 28px 22px; }
+    }
+
+    .eyebrow {
+      margin: 0 0 6px;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 28px;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .updated {
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    h2 {
+      margin: 36px 0 10px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      font-size: 18px;
+      letter-spacing: -0.01em;
+    }
+
+    p, ul { margin: 0 0 12px; }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    li::marker { color: var(--muted); }
+
+    .summary {
+      margin: 0 0 8px;
+      padding: 16px 20px;
+      background: var(--note);
+      border-radius: 10px;
+    }
+
+    .summary p:last-child { margin-bottom: 0; }
+
+    code {
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--note);
+      font-size: 0.9em;
+    }
+
+    a { color: var(--accent); text-underline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">Highlighter Plus</p>
+    <h1>Privacy Policy</h1>
+    <p class="updated">Effective December 13, 2026. Applies to version 1.1.0 and later.</p>
+
+    <div class="summary">
+      <p><strong>In short:</strong> your highlights stay in your browser, on your device. Highlighter Plus has no servers, no accounts, no analytics and no ads. The only thing it ever sends is feedback you choose to submit on the feedback page.</p>
+    </div>
+
+    <p>This policy explains what the Highlighter Plus browser extension ("the extension", "we") stores, why, and what control you have over it.</p>
+
+    <h2>What the extension stores</h2>
+    <p>When you highlight text, the extension saves the following in your browser's local extension storage:</p>
+    <ul>
+      <li>The text you highlighted.</li>
+      <li>The address of the page. Tracking parameters (such as <code>utm_source</code> or <code>fbclid</code>) and section links (<code>#section</code>) are removed first, so the same page is recognised however you open it.</li>
+      <li>The color you chose, or strikethrough.</li>
+      <li>When the highlight was made.</li>
+      <li>Up to 32 characters of page text on each side of the highlight, and its rough position on the page. This is only used to put the highlight back in the right place when you return.</li>
+    </ul>
+    <p>It also stores the last color you used, so the keyboard shortcut can use it.</p>
+
+    <h2>What the extension doesn't do</h2>
+    <ul>
+      <li>It doesn't send your highlights or browsing data to us or anyone else. The only network request it makes is when you submit the feedback form (see below).</li>
+      <li>It doesn't use analytics, tracking, cookies or advertising.</li>
+      <li>It doesn't ask for or store your name, email address or any account details.</li>
+      <li>It doesn't read or keep the rest of the pages you visit. Page text is only read on your device, to find where your saved highlights belong.</li>
+      <li>It doesn't sell, rent or share data, and doesn't use it for anything other than showing your highlights.</li>
+    </ul>
+
+    <h2>Clipboard</h2>
+    <p>The extension writes to your clipboard only when you click <strong>Copy</strong> on a highlight or <strong>Copy as Markdown</strong> in the popup. It never reads your clipboard.</p>
+
+    <h2 id="feedback">Feedback form</h2>
+    <p>The feedback page sends something only when you press <strong>Send feedback</strong>. It then sends, over HTTPS:</p>
+    <ul>
+      <li>your rating, the type of feedback and your message;</li>
+      <li>your name and email address, only if you entered them;</li>
+      <li>the extension version.</li>
+    </ul>
+    <p>This is sent through <a href="https://formsubmit.co" target="_blank" rel="noopener">FormSubmit</a>, a form-to-email service, which delivers it to the developer's inbox. FormSubmit handles it under its own privacy policy. We use your feedback only to fix problems and improve the extension, and your email address only to reply to you. We don't add you to any mailing list.</p>
+    <p>If sending fails, you can choose to open the message in your own email app instead. Then nothing is sent unless you send that email.</p>
+
+    <h2>Permissions and why they're needed</h2>
+    <ul>
+      <li><strong>Storage:</strong> to save your highlights and your last color on your device.</li>
+      <li><strong>Active tab:</strong> to read the address and title of the current tab when you open the popup, so it can show that page's highlights and include the title in Markdown exports.</li>
+      <li><strong>Scripting:</strong> to start the highlighter on a page that was already open when the extension was installed.</li>
+      <li><strong>Context menus:</strong> to add <strong>Highlight</strong> to the right-click menu.</li>
+      <li><strong>Run on all sites:</strong> the highlighter runs on the pages you visit so you can highlight text on any web page. It only reads the text you select and the text around saved highlights, and nothing leaves your device.</li>
+    </ul>
+
+    <h2>Where your data is kept</h2>
+    <p>All data is kept in your browser's local extension storage on your device. It is not synced to your other devices and is not backed up by us. We have no copy of it and can't recover it for you.</p>
+
+    <h2>Keeping and deleting your data</h2>
+    <p>Your highlights stay until you remove them. You can:</p>
+    <ul>
+      <li>Delete a highlight by right-clicking it and choosing the delete icon, or from the list in the extension popup.</li>
+      <li>Delete everything by removing the extension from your browser. This deletes all of its stored data.</li>
+    </ul>
+
+    <h2>Chrome Web Store User Data Policy</h2>
+    <p>The use of information by Highlighter Plus complies with the Chrome Web Store User Data Policy, including the Limited Use requirements. Highlight data is used only to provide the highlighting features described above and is never transferred to anyone. Feedback you submit is transferred only to deliver it to the developer, as described in the feedback section.</p>
+
+    <h2>Children</h2>
+    <p>The extension doesn't collect personal information from anyone, including children under 13.</p>
+
+    <h2>Changes to this policy</h2>
+    <p>If the extension changes what it stores or how, this policy will be updated and the date at the top will change. Material changes will also be noted in the Chrome Web Store listing.</p>
+
+    <h2>Contact</h2>
+    <p>Questions about this policy: <a href="mailto:omar.alhami@outlook.com">omar.alhami@outlook.com</a></p>
+  </main>
+</body>
+</html>

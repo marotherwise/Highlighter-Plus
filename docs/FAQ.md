@@ -23,16 +23,27 @@ A: Highlighter Plus offers 5 colors:
 - Pink
 - Purple
 
+### Q: Can I cross out text instead of highlighting it?
+A: Yes. Select text and click the **S** button at the end of the toolbar, or right-click and choose **Highlight > Strikethrough**. It works like a color: you can change it, copy it or delete it the same way.
+
 ### Q: How do I highlight text?
 A: There are two ways:
-1. Select text and use the popup toolbar that appears
-2. Right-click selected text and choose a color from the context menu
+1. Select text and click a color in the toolbar that appears under your selection
+2. Right-click selected text, choose **Highlight**, then pick a color
 
 ### Q: Can I customize the highlight colors?
-A: Currently, the colors are preset to ensure optimal visibility and consistency. Color customization may be added in future updates.
+A: The five colors are preset for good readability. You can change the color of an existing highlight: right-click it and pick a new color in the toolbar.
+
+### Q: Is there a keyboard shortcut?
+A: Yes. Select text and press `Alt+Shift+H` to highlight it in the last color you used. Press `Esc` to close the toolbar. You can change the shortcut at `chrome://extensions/shortcuts`.
 
 ### Q: How do I remove a highlight?
-A: Hover over any highlight and click the delete (🗑️) icon that appears.
+A: Either:
+1. Right-click the highlight and click the delete (🗑️) icon in the small toolbar that appears
+2. Open the extension popup from the browser toolbar and delete it from the list of highlights on that page
+
+### Q: Can I copy highlighted text?
+A: Yes. Right-click the highlight and click the copy icon.
 
 ## 💾 Data & Storage
 
@@ -43,26 +54,27 @@ A: All highlights are saved locally in your browser's storage. They are not uplo
 A: Yes, if you clear your browser data and include "extension data" in the cleanup, your highlights will be removed.
 
 ### Q: Is there a limit to how many highlights I can save?
-A: The limit is based on Chrome's storage capacity for extensions (approximately 5MB). This typically allows for thousands of highlights.
+A: The limit is based on Chrome's storage capacity for extensions (10MB in current versions of Chrome). This typically allows for thousands of highlights.
 
 ### Q: Can I backup my highlights?
-A: Backup options may be added in future updates.
+A: Full backup may be added in future updates. For now, open the extension popup on a page and click **Copy as Markdown** to copy that page's highlights.
 
 ## 🔧 Troubleshooting
 
 ### Q: The highlight toolbar isn't appearing
 Try these steps:
 1. Refresh the page
-2. Make sure you're selecting text by clicking and dragging
-3. Check if the extension is enabled in Chrome's extension menu
-4. Ensure no other extensions are conflicting
+2. Make sure you're selecting text by clicking and dragging with the left mouse button
+3. The extension can't run on browser pages such as `chrome://` pages or the Chrome Web Store
+4. Check if the extension is enabled in Chrome's extension menu
+5. Ensure no other extensions are conflicting
 
 ### Q: Highlights aren't saving
 Common solutions:
 1. Make sure you have sufficient storage space
 2. Check if your Chrome is up to date
 3. Try disabling and re-enabling the extension
-4. Clear extension storage and start fresh
+4. If the page changes its content after loading (for example, live feeds), some highlights may not be restored
 
 ## 🔒 Privacy & Security
 
@@ -74,23 +86,26 @@ A: No, Highlighter Plus works completely offline once installed.
 
 ### Q: Why does it need certain permissions?
 A: The extension requires:
-- Storage permission: To save highlights locally
-- All URLs permission: To work on any webpage
+- `storage`: to save highlights locally
+- `activeTab`: to read the current tab's address and title when you open the popup, so it can show that page's highlights
+- `scripting`: to start the highlighter on a page that was already open when the extension was installed
+- `contextMenus`: to add **Highlight** to the right-click menu
+- A content script on all sites: so you can highlight on any webpage
 
 ## 🤖 Support
 
 ### Q: How do I report a bug?
 A: You can:
-1. [Open an issue](https://github.com/only-mar/highlighter-plus/issues) on GitHub
+1. [Open an issue](https://github.com/marotherwise/Highlighter-Plus/issues) on GitHub
 2. Email support at omar.alhami@outlook.com
 
 ### Q: How do I request a new feature?
 A: You can:
-1. [Open an issue](https://github.com/only-mar/highlighter-plus/issues) on GitHub
+1. [Open an issue](https://github.com/marotherwise/Highlighter-Plus/issues) on GitHub
 2. Email your suggestion to omar.alhami@outlook.com
 
 ### Q: How often is the extension updated?
-A: We regularly release updates with bug fixes and improvements. Major feature updates are typically released quarterly.
+A: Updates are delivered automatically through the Chrome Web Store. See the version history in the README for what changed.
 
 ---
 
