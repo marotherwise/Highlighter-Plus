@@ -1,8 +1,5 @@
 // All highlights: every saved highlight, grouped by page, with search and a color filter.
 
-const TRASH_ICON = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12"/><path d="M9 7V4.5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1V7"/></svg>';
-const EMPTY_ICON = '<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l-6 6v3h9l3-3"/><path d="M22 12l-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>';
-
 translatePage();
 linkFeedback();
 
@@ -30,14 +27,14 @@ function isLink(url) {
   return /^https?:\/\//.test(url);
 }
 
-// Escape text for HTML and wrap each match of the search in <mark>
+// The text as nodes, with each match of the search wrapped in <mark>
 function markMatches(text, query) {
-  if (!query) return escapeHtml(text);
+  if (!query) return [String(text)];
   const pattern = new RegExp(`(${query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})`, 'gi');
   // split with a capture group puts the matches at the odd indexes
   return String(text).split(pattern)
-    .map((part, i) => (i % 2 ? `<mark>${escapeHtml(part)}</mark>` : escapeHtml(part)))
-    .join('');
+    .filter(part => part)
+    .map(part => (part.toLowerCase() === query.toLowerCase() ? el('mark', {}, part) : part));
 }
 
 // Pages that have something to show, newest first, each with only the highlights that match
@@ -67,19 +64,14 @@ function render() {
 
   if (!all.length) {
     copyButton.disabled = true;
-    pagesEl.innerHTML = `
-      <div class="empty">
-        ${EMPTY_ICON}
-        <p>${escapeHtml(t('libraryEmptyTitle'))}</p>
-        <p>${escapeHtml(t('libraryEmptyBody'))}</p>
-      </div>`;
+    pagesEl.replaceChildren(emptyState('empty', 'libraryEmptyTitle', 'libraryEmptyBody', 44));
     return;
   }
 
   const pages = visiblePages();
   copyButton.disabled = pages.length === 0;
   if (!pages.length) {
-    pagesEl.innerHTML = `<div class="empty"><p>${escapeHtml(t('noMatchTitle'))}</p><p>${escapeHtml(t('noMatchBody'))}</p></div>`;
+    pagesEl.replaceChildren(emptyState('empty', 'noMatchTitle', 'noMatchBody'));
     return;
   }
 
@@ -87,36 +79,19 @@ function render() {
 }
 
 function renderPage({ url, title, shown }) {
-  const section = document.createElement('section');
-  section.className = 'page';
-  const titleHtml = markMatches(title || shortUrl(url), state.query);
+  const titleText = markMatches(title || shortUrl(url), state.query);
   const titleTag = isLink(url)
-    ? `<a class="page-title" href="${escapeHtml(url)}" target="_blank" rel="noopener" title="${escapeHtml(title || url)}">${titleHtml}</a>`
-    : `<span class="page-title" title="${escapeHtml(title || url)}">${titleHtml}</span>`;
-  section.innerHTML = `
-    <div class="page-head">
-      <div style="flex:1;min-width:0">${titleTag}<span class="page-url">${markMatches(shortUrl(url), state.query)}</span></div>
-      <span class="page-meta">${escapeHtml(tCount('highlights', shown.length))}</span>
-    </div>
-    <div class="list" role="list"></div>`;
-  const list = section.querySelector('.list');
-  for (const h of sortByPagePosition(shown)) list.appendChild(renderItem(url, h));
-  return section;
+    ? el('a', { className: 'page-title', href: url, target: '_blank', rel: 'noopener', title: title || url }, ...titleText)
+    : el('span', { className: 'page-title', title: title || url }, ...titleText);
+  const heading = el('div', { style: 'flex:1;min-width:0' }, titleTag, el('span', { className: 'page-url' }, ...markMatches(shortUrl(url), state.query)));
+  return el('section', { className: 'page' },
+    el('div', { className: 'page-head' }, heading, el('span', { className: 'page-meta' }, tCount('highlights', shown.length))),
+    el('div', { className: 'list', role: 'list' }, ...sortByPagePosition(shown).map(h => renderItem(url, h)))
+  );
 }
 
 function renderItem(url, highlight) {
-  const item = document.createElement('div');
-  item.className = 'item';
-  item.setAttribute('role', 'listitem');
-  item.dataset.color = highlight.color;
-  item.innerHTML = `
-    <div class="item-body">
-      <p class="item-text">${markMatches(highlight.text, state.query)}</p>
-      <time class="item-meta" title="${escapeHtml(new Date(Number(highlight.timestamp)).toLocaleString())}">${formatWhen(highlight.timestamp)}</time>
-    </div>
-    <button type="button" class="delete-btn" title="${escapeHtml(t('deleteHighlight'))}" aria-label="${escapeHtml(t('deleteHighlight'))}">${TRASH_ICON}</button>`;
-  item.querySelector('.delete-btn').addEventListener('click', () => deleteHighlight(url, highlight.timestamp));
-  return item;
+  return highlightRow('item', highlight, markMatches(highlight.text, state.query), () => deleteHighlight(url, highlight.timestamp));
 }
 
 // Remove from storage; an open tab of that page removes it too (see content.js)

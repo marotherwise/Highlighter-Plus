@@ -11,15 +11,49 @@ const COLORS = ['yellow', 'green', 'blue', 'pink', 'purple', 'strike'];
 const msg = key => chrome.i18n.getMessage(key);
 const markLabel = c => msg(`color${c[0].toUpperCase()}${c.slice(1)}`);
 
-// Small line icons for the toolbars (24x24, drawn with the button's text color)
-const svg = paths => `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+// Build an element without parsing HTML: el('p', { className: 'x', title: 'y' }, 'text', child)
+function el(tag, props = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(props)) {
+    if (key === 'className') node.className = value;
+    else node.setAttribute(key, value);
+  }
+  node.append(...children.filter(child => child != null));
+  return node;
+}
+
+// A 24x24 line icon from SVG path data, drawn with the text color
+function icon(paths, size = 16, strokeWidth = 2) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  const attrs = {
+    viewBox: '0 0 24 24', width: size, height: size, fill: 'none', stroke: 'currentColor',
+    'stroke-width': strokeWidth, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true'
+  };
+  for (const [key, value] of Object.entries(attrs)) svg.setAttribute(key, value);
+  for (const d of paths) {
+    const path = document.createElementNS(ns, 'path');
+    path.setAttribute('d', d);
+    svg.append(path);
+  }
+  return svg;
+}
+
+// Toolbar icons, as path data
 const ICONS = {
-  strike: svg('<path d="M16 5.5c-.8-1-2.2-1.5-4-1.5-2.5 0-4.2 1.2-4.2 3.1 0 1 .5 1.8 1.5 2.4"/><path d="M8 18c.9 1.3 2.4 2 4.3 2 2.6 0 4.5-1.3 4.5-3.4 0-.9-.3-1.6-.9-2.2"/><path d="M4 12h16"/>'),
-  copy: svg('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/>'),
-  check: svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),
-  trash: svg('<path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12"/><path d="M9 7V4.5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1V7"/>')
+  strike: ['M16 5.5c-.8-1-2.2-1.5-4-1.5-2.5 0-4.2 1.2-4.2 3.1 0 1 .5 1.8 1.5 2.4', 'M8 18c.9 1.3 2.4 2 4.3 2 2.6 0 4.5-1.3 4.5-3.4 0-.9-.3-1.6-.9-2.2', 'M4 12h16'],
+  copy: ['M11 9h7a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2z', 'M5 15V6a2 2 0 0 1 2-2h8'],
+  check: ['M5 12.5l4.5 4.5L19 7.5'],
+  trash: ['M4 7h16', 'M10 11v6M14 11v6', 'M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12', 'M9 7V4.5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1V7']
 };
-const markButtonContent = c => (c === 'strike' ? ICONS.strike : '');
+const divider = () => el('span', { className: 'hp-divider', 'aria-hidden': 'true' });
+
+// A color button; strikethrough shows its icon, the colors are plain dots
+function markButton(c, label, extraClass = '') {
+  return el('button', {
+    type: 'button', className: `hp-mark hp-mark-${c}${extraClass}`, 'data-hp-color': c, title: label, 'aria-label': label
+  }, c === 'strike' ? icon(ICONS.strike) : null);
+}
 
 // Highlights are stored per page under this key (see shared/url.js)
 const pageKey = () => globalThis.hpPageKey(window.location.href);
@@ -40,26 +74,26 @@ const toolbar = document.createElement('div');
 toolbar.className = 'hp-toolbar hp-hidden';
 toolbar.setAttribute('role', 'toolbar');
 toolbar.setAttribute('aria-label', msg('menuHighlight'));
-toolbar.innerHTML = COLORS.map(c => {
+for (const c of COLORS) {
   const label = c === 'strike' ? markLabel(c) : chrome.i18n.getMessage('markWith', [markLabel(c)]);
-  const divider = c === 'strike' ? '<span class="hp-divider" aria-hidden="true"></span>' : '';
-  return `${divider}<button type="button" class="hp-mark hp-mark-${c}" data-hp-color="${c}" title="${label}" aria-label="${label}">${markButtonContent(c)}</button>`;
-}).join('');
+  if (c === 'strike') toolbar.append(divider());
+  toolbar.append(markButton(c, label));
+}
 
 // Highlight menu: change color, copy, delete
 const deleteToolbar = document.createElement('div');
 deleteToolbar.className = 'hp-toolbar hp-menu hp-hidden';
 deleteToolbar.setAttribute('role', 'toolbar');
 deleteToolbar.setAttribute('aria-label', msg('highlightOptions'));
-deleteToolbar.innerHTML = `
-  ${COLORS.map(c => {
-    const divider = c === 'strike' ? '<span class="hp-divider" aria-hidden="true"></span>' : '';
-    return `${divider}<button type="button" class="hp-mark hp-mark-${c} hp-swatch" data-hp-color="${c}" title="${chrome.i18n.getMessage('changeTo', [markLabel(c)])}" aria-label="${chrome.i18n.getMessage('changeTo', [markLabel(c)])}">${markButtonContent(c)}</button>`;
-  }).join('')}
-  <span class="hp-divider" aria-hidden="true"></span>
-  <button type="button" class="hp-icon hp-copy" title="${msg('copyText')}" aria-label="${msg('copyText')}">${ICONS.copy}</button>
-  <button type="button" class="hp-icon hp-delete" title="${msg('deleteHighlight')}" aria-label="${msg('deleteHighlight')}">${ICONS.trash}</button>
-`;
+for (const c of COLORS) {
+  if (c === 'strike') deleteToolbar.append(divider());
+  deleteToolbar.append(markButton(c, chrome.i18n.getMessage('changeTo', [markLabel(c)]), ' hp-swatch'));
+}
+deleteToolbar.append(
+  divider(),
+  el('button', { type: 'button', className: 'hp-icon hp-copy', title: msg('copyText'), 'aria-label': msg('copyText') }, icon(ICONS.copy)),
+  el('button', { type: 'button', className: 'hp-icon hp-delete', title: msg('deleteHighlight'), 'aria-label': msg('deleteHighlight') }, icon(ICONS.trash))
+);
 
 toolbarRoot.append(toolbar, deleteToolbar);
 document.documentElement.appendChild(toolbarHost);
@@ -116,10 +150,10 @@ deleteToolbar.querySelector('.hp-copy').addEventListener('click', async () => {
       await navigator.clipboard.writeText(text);
       // Show a check mark for a moment, then close the menu
       const copyButton = deleteToolbar.querySelector('.hp-copy');
-      copyButton.innerHTML = ICONS.check;
+      copyButton.replaceChildren(icon(ICONS.check));
       copyButton.classList.add('hp-done');
       setTimeout(() => {
-        copyButton.innerHTML = ICONS.copy;
+        copyButton.replaceChildren(icon(ICONS.copy));
         copyButton.classList.remove('hp-done');
         hideToolbars();
       }, 700);

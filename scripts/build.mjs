@@ -75,10 +75,12 @@ function firefoxManifest(m) {
   copy.browser_specific_settings = {
     gecko: {
       id: FIREFOX_ID,
-      strict_min_version: '128.0',
+      strict_min_version: '140.0',
       // The extension sends nothing anywhere
       data_collection_permissions: { required: ['none'] }
-    }
+    },
+    // data_collection_permissions needs Firefox 140, or 142 on Android
+    gecko_android: { strict_min_version: '142.0' }
   };
   return copy;
 }

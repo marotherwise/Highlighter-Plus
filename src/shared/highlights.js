@@ -21,13 +21,55 @@ function formatWhen(timestamp) {
   return new Date(Number(timestamp)).toLocaleDateString(chrome.i18n.getUILanguage(), { month: 'short', day: 'numeric', year: 'numeric' });
 }
 
-function escapeHtml(unsafe) {
-  return String(unsafe)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#039;');
+// Build an element without parsing HTML: el('p', { className: 'x', title: 'y' }, 'text', child)
+function el(tag, props = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(props)) {
+    if (key === 'className') node.className = value;
+    else node.setAttribute(key, value);
+  }
+  node.append(...children.filter(child => child != null));
+  return node;
+}
+
+// A 24x24 line icon from SVG path data, drawn with the text color
+function icon(paths, size = 16, strokeWidth = 2) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  const attrs = {
+    viewBox: '0 0 24 24', width: size, height: size, fill: 'none', stroke: 'currentColor',
+    'stroke-width': strokeWidth, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true'
+  };
+  for (const [key, value] of Object.entries(attrs)) svg.setAttribute(key, value);
+  for (const d of paths) {
+    const path = document.createElementNS(ns, 'path');
+    path.setAttribute('d', d);
+    svg.append(path);
+  }
+  return svg;
+}
+
+const TRASH_ICON = ['M4 7h16', 'M10 11v6M14 11v6', 'M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12', 'M9 7V4.5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1V7'];
+const EMPTY_ICON = ['M9 11l-6 6v3h9l3-3', 'M22 12l-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4'];
+
+// A message with an icon, shown when a list is empty
+function emptyState(className, titleKey, bodyKey, iconSize) {
+  return el('div', { className }, iconSize ? icon(EMPTY_ICON, iconSize, 1.5) : null, el('p', {}, t(titleKey)), el('p', {}, t(bodyKey)));
+}
+
+// Highlight text and its time, with a delete button; prefix is 'item' or 'highlight'
+function highlightRow(prefix, highlight, text, onDelete) {
+  const label = t('deleteHighlight');
+  const button = el('button', { type: 'button', className: 'delete-btn', title: label, 'aria-label': label }, icon(TRASH_ICON, 15));
+  button.addEventListener('click', onDelete);
+  const row = el('div', { className: `${prefix === 'item' ? 'item' : 'highlight-item'}`, role: 'listitem', 'data-color': highlight.color },
+    el('div', { className: `${prefix}-body` },
+      el('p', { className: `${prefix}-text` }, ...[].concat(text)),
+      el('time', { className: `${prefix}-meta`, title: new Date(Number(highlight.timestamp)).toLocaleString() }, formatWhen(highlight.timestamp))
+    ),
+    button
+  );
+  return row;
 }
 
 // Each highlight as a Markdown quote, in page order; strikethrough stays struck through

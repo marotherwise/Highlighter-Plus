@@ -83,29 +83,12 @@ function renderHighlights(tab, url, highlights) {
     return;
   }
 
-  highlightList.innerHTML = '';
-  sortByPagePosition(highlights).forEach(highlight => {
-    highlightList.appendChild(createHighlightElement(tab, url, highlight));
-  });
+  highlightList.replaceChildren(...sortByPagePosition(highlights).map(highlight => createHighlightElement(tab, url, highlight)));
 }
 
 
-const TRASH_ICON = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12"/><path d="M9 7V4.5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1V7"/></svg>';
-
 function createHighlightElement(tab, url, highlight) {
-  const item = document.createElement('div');
-  item.className = 'highlight-item';
-  item.setAttribute('role', 'listitem');
-  item.dataset.color = highlight.color;
-  item.innerHTML = `
-    <div class="highlight-body">
-      <p class="highlight-text">${escapeHtml(highlight.text)}</p>
-      <time class="highlight-meta" title="${escapeHtml(new Date(Number(highlight.timestamp)).toLocaleString())}">${formatWhen(highlight.timestamp)}</time>
-    </div>
-    <button type="button" class="delete-btn" title="${escapeHtml(t('deleteHighlight'))}" aria-label="${escapeHtml(t('deleteHighlight'))}">${TRASH_ICON}</button>
-  `;
-
-  item.querySelector('.delete-btn').addEventListener('click', async () => {
+  return highlightRow('highlight', highlight, highlight.text, async () => {
     try {
       const { pageHighlights = {} } = await chrome.storage.local.get('pageHighlights');
       const remaining = (pageHighlights[url] || []).filter(h => h.timestamp !== highlight.timestamp);
@@ -126,29 +109,14 @@ function createHighlightElement(tab, url, highlight) {
       console.error('Error deleting highlight:', error);
     }
   });
-
-  return item;
 }
-
-const EMPTY_ICON = '<svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l-6 6v3h9l3-3"/><path d="M22 12l-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>';
 
 function showEmptyState() {
-  document.getElementById('highlightList').innerHTML = `
-    <div class="empty-state">
-      ${EMPTY_ICON}
-      <p>${escapeHtml(t('emptyPageTitle'))}</p>
-      <p>${escapeHtml(t('emptyPageBody'))}</p>
-    </div>`;
+  document.getElementById('highlightList').replaceChildren(emptyState('empty-state', 'emptyPageTitle', 'emptyPageBody', 40));
 }
 
-
 function showRestrictedPageMessage() {
-  document.getElementById('highlightList').innerHTML = `
-    <div class="empty-state">
-      ${EMPTY_ICON}
-      <p>${escapeHtml(t('restrictedTitle'))}</p>
-      <p>${escapeHtml(t('restrictedBody'))}</p>
-    </div>`;
+  document.getElementById('highlightList').replaceChildren(emptyState('empty-state', 'restrictedTitle', 'restrictedBody', 40));
 }
 
 
