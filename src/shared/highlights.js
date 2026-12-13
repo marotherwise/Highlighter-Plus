@@ -53,3 +53,15 @@ function pageTitle(highlights) {
 
 // The Chrome Web Store page where people leave a rating
 const REVIEW_URL = 'https://chromewebstore.google.com/detail/highlighter-plus/jacclkgeimefekmcpcefmbmiecdnbhaf/reviews';
+
+// The feedback form lives on the website, because FormSubmit only accepts forms sent from a
+// web page. It is opened in the browser's language and told which version is installed.
+function linkFeedback() {
+  const params = new URLSearchParams({
+    lang: chrome.i18n.getUILanguage(),
+    v: chrome.runtime.getManifest().version
+  });
+  document.querySelectorAll('a[data-feedback]').forEach(link => {
+    link.href = `https://marotherwise.github.io/Highlighter-Plus/feedback.html?${params}`;
+  });
+}

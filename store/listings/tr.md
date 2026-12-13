@@ -27,7 +27,7 @@ UNUTMAZ
 Sayfayı izleme kodları ya da sonunda #bölüm olan bir bağlantıdan açsanız bile vurgular geri gelir.
 
 GİZLİLİK ÖNCELİKLİ
-Vurgularınız yalnızca tarayıcınızda, cihazınızda saklanır. Hesap yok, bulut eşitleme yok, reklam yok, analiz yok, izleme yok. Yalnızca geri bildirim sayfasından kendiniz geri bildirim gönderdiğinizde bir şey gönderilir.
+Vurgularınız yalnızca tarayıcınızda, cihazınızda saklanır. Hesap yok, bulut eşitleme yok, reklam yok, analiz yok, izleme yok. Uzantı hiçbir yere hiçbir şey göndermez.
 
 Ücretsiz ve reklamsız.
 

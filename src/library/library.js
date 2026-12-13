@@ -4,6 +4,7 @@ const TRASH_ICON = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" 
 const EMPTY_ICON = '<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l-6 6v3h9l3-3"/><path d="M22 12l-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>';
 
 translatePage();
+linkFeedback();
 
 const state = { pages: {}, query: '', color: '' };
 

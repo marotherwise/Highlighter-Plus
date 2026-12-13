@@ -27,7 +27,7 @@ IL S'EN SOUVIENT
 Les surlignages reviennent même si vous ouvrez la page depuis un lien avec des codes de suivi ou une #section à la fin.
 
 PRIVÉ PAR CONCEPTION
-Vos surlignages sont enregistrés uniquement dans votre navigateur, sur votre appareil. Pas de compte, pas de synchronisation cloud, pas de publicité, pas de statistiques, pas de pistage. Rien n'est envoyé, sauf si vous choisissez d'envoyer un avis depuis la page dédiée.
+Vos surlignages sont enregistrés uniquement dans votre navigateur, sur votre appareil. Pas de compte, pas de synchronisation cloud, pas de publicité, pas de statistiques, pas de pistage. L'extension n'envoie rien, nulle part.
 
 Gratuit, sans publicité.
 

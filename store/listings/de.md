@@ -27,7 +27,7 @@ ES MERKT SICH ALLES
 Markierungen kommen zurück, auch wenn du die Seite über einen Link mit Tracking-Codes oder einem #Abschnitt am Ende öffnest.
 
 PRIVAT VON ANFANG AN
-Deine Markierungen werden nur in deinem Browser auf deinem Gerät gespeichert. Kein Konto, keine Cloud-Synchronisierung, keine Werbung, keine Analysen, kein Tracking. Etwas wird nur gesendet, wenn du selbst Feedback über die Feedback-Seite schickst.
+Deine Markierungen werden nur in deinem Browser auf deinem Gerät gespeichert. Kein Konto, keine Cloud-Synchronisierung, keine Werbung, keine Analysen, kein Tracking. Die Erweiterung sendet nichts, nirgendwohin.
 
 Kostenlos, ohne Werbung.
 

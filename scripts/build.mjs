@@ -76,11 +76,8 @@ function firefoxManifest(m) {
     gecko: {
       id: FIREFOX_ID,
       strict_min_version: '128.0',
-      // Nothing is collected unless the user sends the feedback form, and Firefox asks first
-      data_collection_permissions: {
-        required: ['none'],
-        optional: ['personalCommunications', 'personallyIdentifyingInfo']
-      }
+      // The extension sends nothing anywhere
+      data_collection_permissions: { required: ['none'] }
     }
   };
   return copy;

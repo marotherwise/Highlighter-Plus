@@ -27,7 +27,7 @@ SELALU INGAT
 Tanda tetap muncul meski Anda membuka halaman dari link dengan kode pelacakan atau #bagian di akhirnya.
 
 PRIVASI SEJAK AWAL
-Tanda Anda hanya disimpan di browser, di perangkat Anda. Tanpa akun, tanpa sinkronisasi cloud, tanpa iklan, tanpa analitik, tanpa pelacakan. Tidak ada yang dikirim kecuali Anda sendiri mengirim masukan dari halaman masukan.
+Tanda Anda hanya disimpan di browser, di perangkat Anda. Tanpa akun, tanpa sinkronisasi cloud, tanpa iklan, tanpa analitik, tanpa pelacakan. Ekstensi ini tidak mengirim apa pun ke mana pun.
 
 Gratis, tanpa iklan.
 

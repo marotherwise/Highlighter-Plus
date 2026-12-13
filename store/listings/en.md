@@ -27,7 +27,7 @@ IT REMEMBERS
 Highlights come back even when you open the page from a link with tracking codes or a #section on the end.
 
 PRIVATE BY DESIGN
-Your highlights are stored only in your browser, on your device. No account, no cloud sync, no ads, no analytics, no tracking. The only time anything is sent is when you choose to send feedback from the feedback page.
+Your highlights are stored only in your browser, on your device. No account, no cloud sync, no ads, no analytics, no tracking. The extension sends nothing, anywhere.
 
 Free, no ads.
 

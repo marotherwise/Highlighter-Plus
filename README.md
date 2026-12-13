@@ -32,7 +32,7 @@ You can change the shortcut at `chrome://extensions/shortcuts`.
 
 ## Privacy
 
-Your highlights are stored in your browser, on your device. The extension sends nothing anywhere, with one exception: if you choose to send feedback from the feedback page, that message goes to me by email. The full details are in the [privacy policy](https://marotherwise.github.io/Highlighter-Plus/privacy-policy.html).
+Your highlights are stored in your browser, on your device. The extension sends nothing anywhere. The Feedback link opens a form on the website, and that message goes to me by email only if you send it. The full details are in the [privacy policy](https://marotherwise.github.io/Highlighter-Plus/privacy-policy.html).
 
 ## Permissions
 

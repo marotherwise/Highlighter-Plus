@@ -27,7 +27,7 @@ ELE LEMBRA
 Os destaques voltam mesmo quando você abre a página por um link com códigos de rastreamento ou com uma #seção no final.
 
 PRIVADO POR PRINCÍPIO
-Seus destaques ficam só no seu navegador, no seu dispositivo. Sem conta, sem sincronização na nuvem, sem anúncios, sem análises e sem rastreamento. Algo só é enviado quando você decide mandar um feedback pela página de feedback.
+Seus destaques ficam só no seu navegador, no seu dispositivo. Sem conta, sem sincronização na nuvem, sem anúncios, sem análises e sem rastreamento. A extensão não envia nada para lugar nenhum.
 
 Grátis e sem anúncios.
 

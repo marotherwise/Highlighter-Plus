@@ -1,4 +1,5 @@
 translatePage();
+linkFeedback();
 
 document.addEventListener('DOMContentLoaded', async () => {
   try {

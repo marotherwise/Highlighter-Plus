@@ -37,7 +37,7 @@ FEATURES
 • Light and dark mode
 
 PRIVACY
-Your highlights are stored only in your browser on your device. There is no account, no sync, no analytics and no tracking. The extension sends nothing anywhere, except a feedback message when you choose to send one from the feedback page.
+Your highlights are stored only in your browser on your device. There is no account, no sync, no analytics and no tracking. The extension sends nothing anywhere.
 
 PERMISSIONS
 • Storage: save your highlights on your device
@@ -73,13 +73,11 @@ Highlight text on web pages and keep those highlights on the user's device so th
 - **contextMenus:** Adds a "Highlight" item (five colors and strikethrough) to the right-click menu for selected text.
 - **Host permission (content script on `<all_urls>`):** The highlighter must run on whatever page the user reads so they can select text and see their saved highlights restored. The script only reads the user's selection and the text around saved highlights. Page content is never sent anywhere.
 
-**Remote code:** No, I am not using remote code. (All JavaScript is in the package. The feedback page sends a form POST to formsubmit.co; that is data, not code.)
+**Remote code:** No, I am not using remote code. (All JavaScript is in the package. The extension makes no network requests. The Feedback link opens a form on the website.)
 
 **Data usage, tick these:**
-- **Personally identifiable information:** Yes (name and email address, only if the user types them into the optional fields of the feedback form)
-- **Personal communications:** Yes (the feedback message the user writes and chooses to send)
 - **Website content:** Yes (the text the user highlights, stored only on the device)
-- Everything else (health, financial, authentication, location, web history, user activity): No
+- Everything else (personally identifiable information, personal communications, health, financial, authentication, location, web history, user activity): No
 
 Note on website content and web history: highlights are keyed by page address and stored only locally. Google counts locally stored data too, so declare website content. It is never transmitted.
 
@@ -104,7 +102,7 @@ Note on website content and web history: highlights are keyed by page address an
 
 ## Before you press Submit
 
-- [ ] FormSubmit activated (send one test from the feedback page, click the link in the email to omar.alhami@outlook.com)
+- [ ] FormSubmit activated (send one test from https://marotherwise.github.io/Highlighter-Plus/feedback.html, then click the link in the email to omar.alhami@outlook.com)
 - [ ] Updated `docs/` pushed so the live privacy policy is v1.2.0
 - [ ] Tested unpacked in Chrome 102 or newer
 - [ ] Screenshots and promo tile uploaded

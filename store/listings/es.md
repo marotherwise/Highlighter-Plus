@@ -27,7 +27,7 @@ LO RECUERDA
 Los resaltados vuelven aunque abras la página desde un enlace con códigos de seguimiento o con un #apartado al final.
 
 PRIVADO DESDE EL DISEÑO
-Tus resaltados se guardan solo en tu navegador, en tu dispositivo. Sin cuenta, sin sincronización en la nube, sin anuncios, sin analíticas y sin rastreo. Solo se envía algo cuando decides mandar un comentario desde la página de comentarios.
+Tus resaltados se guardan solo en tu navegador, en tu dispositivo. Sin cuenta, sin sincronización en la nube, sin anuncios, sin analíticas y sin rastreo. La extensión no envía nada a ningún sitio.
 
 Gratis y sin anuncios.
 

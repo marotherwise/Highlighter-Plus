@@ -1,4 +1,4 @@
-// Feedback page: checks the form, then sends it to the developer through FormSubmit
+// Feedback form for the extension: checks the form, then sends it to the developer through FormSubmit
 // (https://formsubmit.co), which emails it on. If sending fails, the user can open
 // the message in their own email app instead.
 
@@ -86,7 +86,7 @@ document.addEventListener('DOMContentLoaded', () => {
       '',
       `Name: ${feedback.name || '(not given)'}`,
       `Reply to: ${feedback.email || '(not given)'}`,
-      `Version: ${chrome.runtime.getManifest().version}`
+      `Version: ${version}`
     ].join('\n');
   }
 
@@ -99,7 +99,7 @@ document.addEventListener('DOMContentLoaded', () => {
       Type: feedback.category,
       Message: feedback.message,
       Name: feedback.name || '(not given)',
-      Version: chrome.runtime.getManifest().version
+      Version: version
     };
     // FormSubmit uses the "email" field as the reply-to address
     if (feedback.email) payload.email = feedback.email;
@@ -115,30 +115,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Firefox asks the user before an extension sends personal data. Chrome builds have no
-  // data_collection_permissions in the manifest, so they skip this.
-  async function allowedToSend(feedback) {
-    const gecko = chrome.runtime.getManifest().browser_specific_settings?.gecko;
-    if (!gecko?.data_collection_permissions) return true;
-    const kinds = ['personalCommunications'];
-    if (feedback.name || feedback.email) kinds.push('personallyIdentifyingInfo');
-    try {
-      return await chrome.permissions.request({ data_collection: kinds });
-    } catch {
-      return true; // Firefox before 140 has no data collection permissions
-    }
-  }
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     const feedback = readForm();
     if (!validate(feedback)) return;
-    // Must be the first await, while the click still counts as a user action
-    if (!(await allowedToSend(feedback))) {
-      sendError.hidden = false;
-      return;
-    }
-
     sendError.hidden = true;
     sendButton.disabled = true;
     sendButton.textContent = t('sending');
