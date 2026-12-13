@@ -106,4 +106,4 @@ MIT
 
 ---
 
-Made by mar (Omar Alhami). Come say hi in the [Mar Terminal community](https://discord.gg/marx).
+Made by mar (Omar Alhami).
