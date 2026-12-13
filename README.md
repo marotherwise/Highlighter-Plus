@@ -1,84 +1,93 @@
-# 🎨 Highlighter Plus
+# Highlighter Plus
 
-> A simple, powerful Chrome extension to highlight text in multiple colors while you read.
+Highlight text on any web page, and find it again when you come back.
 
-![image](https://github.com/user-attachments/assets/d9dadfd0-9b57-44ea-af0d-8f9821f52966)
+![Highlighter Plus](store/promo-marquee-1400x560.png)
 
-🛍️ [it's Live on Chrome Store!](https://chromewebstore.google.com/detail/highlighter-plus/jacclkgeimefekmcpcefmbmiecdnbhaf)
+**[Get it on the Chrome Web Store](https://chromewebstore.google.com/detail/highlighter-plus/jacclkgeimefekmcpcefmbmiecdnbhaf)**
 
-## Features
+I made this because I wanted a highlighter that does one thing well. You select text and pick a color. When you come back to the page, your highlights are still there. There's no account and no sync, and nothing leaves your browser.
 
--  5 highlight colors: Yellow, Green, Blue, Pink, Purple  
--  Strikethrough, to cross out text instead of highlighting it  
--  Floating color toolbar when you select text  
--  Right-click selected text and choose **Highlight** to pick a color  
--  Right-click a highlight to change its color, copy its text or delete it  
--  Toolbar popup lists the highlights on the current page and copies them as Markdown  
--  Keyboard shortcut `Alt+Shift+H` highlights the selection in your last color  
--  Highlights save locally and come back in the same place when you revisit the page, even from a link with tracking parameters or a `#section`  
--  Privacy-focused, no tracking  
+## What it does
 
-## Perfect for
+| | |
+|---|---|
+| ![Selecting text shows a small toolbar with five colors and strikethrough](store/screenshot-1-highlight.png) | ![Right-clicking a highlight lets you recolor, copy or delete it](store/screenshot-2-edit.png) |
+| **Select text, pick a color.** Five colors, or strike the text through. | **Right-click a highlight** to change its color, copy it or delete it. |
+| ![The popup lists every highlight on the page](store/screenshot-3-popup.png) | ![The right-click menu has a Highlight submenu](store/screenshot-4-menu.png) |
+| **Click the toolbar icon** to see every highlight on the page, and copy them all as Markdown. | **Right-click selected text**, or press `Alt+Shift+H` to use your last color. |
 
-Students, pros, researchers, writers, or anyone who likes organizing info.
+Highlights come back in the right place even when you open the page from a link with tracking parameters or a `#section` on the end.
 
-## How to Use
+## Shortcuts
 
-1. Install from Chrome Web Store  
-2. Select text on any page  
-3. Pick a color from the toolbar that appears under the selection  
-4. To change the color of a highlight, copy it or delete it, right-click it and use the small toolbar that appears  
-5. Click anywhere else on the page, or press `Esc`, to close a toolbar  
+- `Alt+Shift+H` highlights the selection in the last color you used
+- `Esc` closes the toolbar
 
-## Keyboard Shortcuts
-
-- `Alt+Shift+H`: highlight the selected text in the last color you used  
-- `Esc`: close the toolbar  
-
-You can change the shortcut at `chrome://extensions/shortcuts`.  
-
-## Development
-
-The extension source is in [`src/`](src). To run it locally:
-
-1. Open `chrome://extensions` and turn on **Developer mode**
-2. Click **Load unpacked** and pick the `src` folder
-3. After a code change, click the reload icon on the extension card and refresh the page
-
-## Tech & Permissions
-
-- Manifest V3, works on Chrome 102+ and Chromium browsers (Edge, Brave, Opera)  
-- Permissions:  
-  - `storage`: save highlights on your device  
-  - `activeTab`: read the current tab's address and title when you open the popup, so it shows that page's highlights  
-  - `scripting`: start the highlighter on a page that was already open when the extension was installed  
-  - `contextMenus`: add **Highlight** to the right-click menu  
-  - Content script on all sites: so you can highlight on any page  
+You can change the shortcut at `chrome://extensions/shortcuts`.
 
 ## Privacy
 
-All highlights stay on your device. The extension sends nothing anywhere, except a feedback message when you choose to send one from the feedback page. See the [privacy policy](https://marotherwise.github.io/Highlighter-Plus/privacy-policy.html).
+Your highlights are stored in your browser, on your device. The extension sends nothing anywhere, with one exception: if you choose to send feedback from the feedback page, that message goes to me by email. The full details are in the [privacy policy](https://marotherwise.github.io/Highlighter-Plus/privacy-policy.html).
 
-## Support
+## Permissions
 
-1. Check the [FAQ](docs/FAQ.md)  
-2. Report bugs: [GitHub Issues](https://github.com/marotherwise/Highlighter-Plus/issues)  
-3. Contact: omar.alhami@outlook.com  
+It asks for as little as it can:
 
-## Version History
+- `storage` to save your highlights
+- `activeTab` to read the current page's address and title when you open the popup
+- `scripting` to start the highlighter on tabs that were already open when you installed it
+- `contextMenus` for the **Highlight** item in the right-click menu
+- A content script on all sites, so you can highlight on any page
 
-- v1.1.0: Redesigned toolbar and popup, with dark mode; the toolbar is isolated from page styles; Strikethrough option (the **S** button), also in the right-click menu and Markdown export; Keyboard shortcut (`Alt+Shift+H`) in your last color; `Esc` closes the toolbar; "Copy as Markdown" in the popup; toolbars stay inside the window and close on scroll; screen reader labels on all buttons  
-- v1.0.1: New highlights no longer vanish if the page changes while they save, and quick highlights in a row are all kept; No longer changes or removes a site's own elements that use the class `highlight`; change a highlight's color from its right-click toolbar; highlights of repeated words come back in the right place; links with tracking parameters, `#section` or a trailing slash now open the same page's highlights; right-click menu colors now highlight the selection; highlights that span several paragraphs no longer break the page layout and now come back after a reload; fixed errors when the script was injected twice; removed dead code  
-- v1.0.0: Initial release with multi-color highlights and local saving  
+Some pages don't allow extensions at all, such as the Chrome Web Store and `chrome://` pages.
+
+## Run it from source
+
+The extension lives in [`src/`](src). It's plain JavaScript with no build step.
+
+1. Open `chrome://extensions` and turn on **Developer mode**
+2. Click **Load unpacked** and pick the `src` folder
+3. After you change something, hit the reload icon on the extension card and refresh the page
+
+It needs Chrome 102 or newer, and it also works in Edge, Brave and Opera.
+
+The store images in [`store/`](store) are rendered from the real extension code. The pages that build them are in [`store/scenes/`](store/scenes).
+
+## Help
+
+- Read the [FAQ](docs/FAQ.md)
+- Report a bug on [GitHub Issues](https://github.com/marotherwise/Highlighter-Plus/issues)
+- Or email me at omar.alhami@outlook.com
+
+## Changelog
+
+**1.1.0**
+- New look for the toolbar and popup, with dark mode
+- Strikethrough, in the toolbar, the right-click menu and Markdown export
+- `Alt+Shift+H` shortcut, using your last color
+- Copy all of a page's highlights as Markdown from the popup
+- `Esc` closes the toolbar, and the toolbar closes when you scroll and stays inside the window
+- Page styles can no longer change how the toolbar looks
+- Screen reader labels on every button
+
+**1.0.1**
+- New highlights no longer disappear if the page changes while they save
+- Several quick highlights in a row are all kept
+- Sites with their own `highlight` class are no longer broken
+- Change a highlight's color from its right-click toolbar
+- Repeated words are restored in the right place
+- Links with tracking parameters, a `#section` or a trailing slash open the same highlights
+- The colors in the right-click menu now work
+- Highlights across several paragraphs no longer break the layout and survive a reload
+
+**1.0.0**
+- First release: highlights in several colors, saved on your device
 
 ## License
 
-MIT License
+MIT
 
-<div align="center">
+---
 
-Made with ❤️ by mar (Omar Alhami)  
-> Built with curiosity, caffeine, and late nights.  
-Join the [Mar Terminal community](https://discord.gg/marx)
-
-</div>
+Made by mar (Omar Alhami). Come say hi in the [Mar Terminal community](https://discord.gg/marx).
