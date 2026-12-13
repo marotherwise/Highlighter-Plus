@@ -1,4 +1,4 @@
-# Chrome Web Store submission sheet: Highlighter Plus v1.2.0
+﻿# Chrome Web Store submission sheet: Highlighter Plus v1.2.0
 
 Copy each field into the Developer Dashboard as written. Every claim here matches `src/manifest.json` and `privacy-policy.html`. If you change one, change the others.
 
@@ -56,7 +56,7 @@ Some pages don't allow extensions, such as the Chrome Web Store and chrome:// pa
 - Marquee 1400×560 (optional): `promo-marquee-1400x560.png`
 - All screenshots run the real content script and popup. Only the browser frame and the browser's own right-click menu are drawn. To re-render after a UI change, serve the repo root on port 8770 and load the pages in `store/scenes/`.
 
-**Official URL / Homepage:** https://github.com/marotherwise/Highlighter-Plus
+**Official URL / Homepage:** https://marotherwise.github.io/Highlighter-Plus/
 
 **Support URL:** https://github.com/marotherwise/Highlighter-Plus/issues
 
