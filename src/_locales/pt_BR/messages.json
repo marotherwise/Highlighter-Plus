@@ -1,0 +1,236 @@
+{
+  "extName": {
+    "message": "Highlighter Plus – Marca-texto"
+  },
+  "extDescription": {
+    "message": "Destaque texto em qualquer site em cinco cores ou tachado. Tudo fica no seu dispositivo e volta quando você retorna."
+  },
+  "commandHighlight": {
+    "message": "Destacar o texto selecionado com a última cor usada"
+  },
+  "colorYellow": {
+    "message": "Amarelo"
+  },
+  "colorGreen": {
+    "message": "Verde"
+  },
+  "colorBlue": {
+    "message": "Azul"
+  },
+  "colorPink": {
+    "message": "Rosa"
+  },
+  "colorPurple": {
+    "message": "Roxo"
+  },
+  "colorStrike": {
+    "message": "Tachado"
+  },
+  "menuHighlight": {
+    "message": "Destacar"
+  },
+  "markWith": {
+    "message": "Destacar: $1"
+  },
+  "changeTo": {
+    "message": "Mudar para: $1"
+  },
+  "highlightOptions": {
+    "message": "Opções do destaque"
+  },
+  "copyText": {
+    "message": "Copiar texto"
+  },
+  "deleteHighlight": {
+    "message": "Excluir destaque"
+  },
+  "allHighlights": {
+    "message": "Todos os destaques"
+  },
+  "allHighlightsHint": {
+    "message": "Todos os destaques de todas as páginas"
+  },
+  "highlightsOnThisPage": {
+    "message": "Destaques desta página"
+  },
+  "ratePrompt": {
+    "message": "Está gostando? Uma avaliação ajuda outras pessoas a encontrá-lo."
+  },
+  "rateIt": {
+    "message": "Avaliar"
+  },
+  "dontAskAgain": {
+    "message": "Não perguntar de novo"
+  },
+  "feedback": {
+    "message": "Feedback"
+  },
+  "privacy": {
+    "message": "Privacidade"
+  },
+  "copyMarkdown": {
+    "message": "Copiar como Markdown"
+  },
+  "copyPageMarkdownHint": {
+    "message": "Copiar os destaques desta página como Markdown"
+  },
+  "copied": {
+    "message": "Copiado!"
+  },
+  "copyFailed": {
+    "message": "Falha ao copiar"
+  },
+  "emptyPageTitle": {
+    "message": "Ainda não há destaques nesta página"
+  },
+  "emptyPageBody": {
+    "message": "Selecione um texto para começar."
+  },
+  "restrictedTitle": {
+    "message": "Não é possível destacar nesta página"
+  },
+  "restrictedBody": {
+    "message": "Páginas do navegador e lojas de extensões não permitem extensões."
+  },
+  "justNow": {
+    "message": "agora mesmo"
+  },
+  "libraryTitle": {
+    "message": "Todos os destaques – Highlighter Plus"
+  },
+  "highlightsOne": {
+    "message": "$1 destaque"
+  },
+  "highlightsOther": {
+    "message": "$1 destaques"
+  },
+  "pagesOne": {
+    "message": "$1 página"
+  },
+  "pagesOther": {
+    "message": "$1 páginas"
+  },
+  "summary": {
+    "message": "$1 em $2"
+  },
+  "searchPlaceholder": {
+    "message": "Pesquisar destaques e páginas"
+  },
+  "filterByColor": {
+    "message": "Filtrar por cor"
+  },
+  "filterAll": {
+    "message": "Todos"
+  },
+  "copyShownHint": {
+    "message": "Copiar os destaques exibidos como Markdown"
+  },
+  "libraryEmptyTitle": {
+    "message": "Ainda não há destaques"
+  },
+  "libraryEmptyBody": {
+    "message": "Selecione um texto em qualquer site e escolha uma cor. Tudo o que você destacar aparece aqui."
+  },
+  "noMatchTitle": {
+    "message": "Nada encontrado"
+  },
+  "noMatchBody": {
+    "message": "Tente outra palavra ou cor."
+  },
+  "rateExtension": {
+    "message": "Avaliar o Highlighter Plus"
+  },
+  "storedOnDevice": {
+    "message": "Salvo só neste dispositivo"
+  },
+  "feedbackPageTitle": {
+    "message": "Feedback – Highlighter Plus"
+  },
+  "sendFeedback": {
+    "message": "Enviar feedback"
+  },
+  "feedbackIntro": {
+    "message": "Encontrou um erro ou tem uma ideia? Conte para nós."
+  },
+  "ratingQuestion": {
+    "message": "Que nota você dá ao Highlighter Plus?"
+  },
+  "rating": {
+    "message": "Nota"
+  },
+  "starsOutOfFive": {
+    "message": "$1 de 5"
+  },
+  "pickRating": {
+    "message": "Escolha uma nota."
+  },
+  "feedbackType": {
+    "message": "Tipo de feedback"
+  },
+  "chooseOne": {
+    "message": "Escolha um"
+  },
+  "typeBug": {
+    "message": "Relato de erro"
+  },
+  "typeFeature": {
+    "message": "Ideia de recurso"
+  },
+  "typeImprovement": {
+    "message": "Melhoria"
+  },
+  "typeOther": {
+    "message": "Outro"
+  },
+  "chooseType": {
+    "message": "Escolha um tipo."
+  },
+  "yourFeedback": {
+    "message": "Seu feedback"
+  },
+  "feedbackPlaceholder": {
+    "message": "O que aconteceu ou o que você gostaria de ver?"
+  },
+  "writeMessage": {
+    "message": "Escreva uma mensagem curta."
+  },
+  "nameLabel": {
+    "message": "Nome"
+  },
+  "optional": {
+    "message": "(opcional)"
+  },
+  "emailLabel": {
+    "message": "Seu e-mail"
+  },
+  "emailOptional": {
+    "message": "(opcional, só se quiser uma resposta)"
+  },
+  "emailInvalid": {
+    "message": "Isso não parece um endereço de e-mail."
+  },
+  "feedbackNote": {
+    "message": "Seu feedback é enviado ao desenvolvedor por e-mail pelo $1. Veja a $2."
+  },
+  "privacyPolicy": {
+    "message": "política de privacidade"
+  },
+  "sendFailed": {
+    "message": "Não foi possível enviar agora. Verifique sua conexão e tente de novo, ou $1."
+  },
+  "openInEmailApp": {
+    "message": "abra no seu app de e-mail"
+  },
+  "sending": {
+    "message": "Enviando…"
+  },
+  "thanksTitle": {
+    "message": "Obrigado pelo feedback"
+  },
+  "thanksBody": {
+    "message": "Foi enviado. Obrigado por ajudar a melhorar o Highlighter Plus!"
+  },
+  "sendMore": {
+    "message": "Enviar mais feedback"
+  }
+}

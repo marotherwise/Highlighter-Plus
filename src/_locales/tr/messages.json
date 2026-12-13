@@ -1,0 +1,236 @@
+{
+  "extName": {
+    "message": "Highlighter Plus – Metin vurgulayıcı"
+  },
+  "extDescription": {
+    "message": "Her web sayfasında metni beş renkte vurgulayın ya da üstünü çizin. Hepsi cihazınızda kalır, geri döndüğünüzde yerinde olur."
+  },
+  "commandHighlight": {
+    "message": "Seçili metni son kullanılan renkle vurgula"
+  },
+  "colorYellow": {
+    "message": "Sarı"
+  },
+  "colorGreen": {
+    "message": "Yeşil"
+  },
+  "colorBlue": {
+    "message": "Mavi"
+  },
+  "colorPink": {
+    "message": "Pembe"
+  },
+  "colorPurple": {
+    "message": "Mor"
+  },
+  "colorStrike": {
+    "message": "Üstü çizili"
+  },
+  "menuHighlight": {
+    "message": "Vurgula"
+  },
+  "markWith": {
+    "message": "Vurgula: $1"
+  },
+  "changeTo": {
+    "message": "Değiştir: $1"
+  },
+  "highlightOptions": {
+    "message": "Vurgu seçenekleri"
+  },
+  "copyText": {
+    "message": "Metni kopyala"
+  },
+  "deleteHighlight": {
+    "message": "Vurguyu sil"
+  },
+  "allHighlights": {
+    "message": "Tüm vurgular"
+  },
+  "allHighlightsHint": {
+    "message": "Tüm sayfalardaki tüm vurgular"
+  },
+  "highlightsOnThisPage": {
+    "message": "Bu sayfadaki vurgular"
+  },
+  "ratePrompt": {
+    "message": "Beğendiniz mi? Bir puan, başkalarının da bulmasına yardım eder."
+  },
+  "rateIt": {
+    "message": "Puan ver"
+  },
+  "dontAskAgain": {
+    "message": "Bir daha sorma"
+  },
+  "feedback": {
+    "message": "Geri bildirim"
+  },
+  "privacy": {
+    "message": "Gizlilik"
+  },
+  "copyMarkdown": {
+    "message": "Markdown olarak kopyala"
+  },
+  "copyPageMarkdownHint": {
+    "message": "Bu sayfadaki vurguları Markdown olarak kopyala"
+  },
+  "copied": {
+    "message": "Kopyalandı!"
+  },
+  "copyFailed": {
+    "message": "Kopyalanamadı"
+  },
+  "emptyPageTitle": {
+    "message": "Bu sayfada henüz vurgu yok"
+  },
+  "emptyPageBody": {
+    "message": "Başlamak için bir metin seçin."
+  },
+  "restrictedTitle": {
+    "message": "Bu sayfada vurgulama yapılamaz"
+  },
+  "restrictedBody": {
+    "message": "Tarayıcı sayfaları ve eklenti mağazaları eklentilere izin vermez."
+  },
+  "justNow": {
+    "message": "az önce"
+  },
+  "libraryTitle": {
+    "message": "Tüm vurgular – Highlighter Plus"
+  },
+  "highlightsOne": {
+    "message": "$1 vurgu"
+  },
+  "highlightsOther": {
+    "message": "$1 vurgu"
+  },
+  "pagesOne": {
+    "message": "$1 sayfa"
+  },
+  "pagesOther": {
+    "message": "$1 sayfa"
+  },
+  "summary": {
+    "message": "$2 içinde $1"
+  },
+  "searchPlaceholder": {
+    "message": "Vurgularda ve sayfalarda ara"
+  },
+  "filterByColor": {
+    "message": "Renge göre filtrele"
+  },
+  "filterAll": {
+    "message": "Tümü"
+  },
+  "copyShownHint": {
+    "message": "Gösterilen vurguları Markdown olarak kopyala"
+  },
+  "libraryEmptyTitle": {
+    "message": "Henüz vurgu yok"
+  },
+  "libraryEmptyBody": {
+    "message": "Herhangi bir web sayfasında metin seçip bir renk seçin. Vurguladığınız her şey burada görünür."
+  },
+  "noMatchTitle": {
+    "message": "Eşleşen bir şey yok"
+  },
+  "noMatchBody": {
+    "message": "Başka bir kelime ya da renk deneyin."
+  },
+  "rateExtension": {
+    "message": "Highlighter Plus'a puan ver"
+  },
+  "storedOnDevice": {
+    "message": "Yalnızca bu cihazda saklanır"
+  },
+  "feedbackPageTitle": {
+    "message": "Geri bildirim – Highlighter Plus"
+  },
+  "sendFeedback": {
+    "message": "Geri bildirim gönder"
+  },
+  "feedbackIntro": {
+    "message": "Bir hata mı buldunuz ya da bir fikriniz mi var? Bize yazın."
+  },
+  "ratingQuestion": {
+    "message": "Highlighter Plus'a kaç puan verirsiniz?"
+  },
+  "rating": {
+    "message": "Puan"
+  },
+  "starsOutOfFive": {
+    "message": "5 üzerinden $1"
+  },
+  "pickRating": {
+    "message": "Bir puan seçin."
+  },
+  "feedbackType": {
+    "message": "Geri bildirim türü"
+  },
+  "chooseOne": {
+    "message": "Birini seçin"
+  },
+  "typeBug": {
+    "message": "Hata bildirimi"
+  },
+  "typeFeature": {
+    "message": "Özellik fikri"
+  },
+  "typeImprovement": {
+    "message": "İyileştirme"
+  },
+  "typeOther": {
+    "message": "Diğer"
+  },
+  "chooseType": {
+    "message": "Bir tür seçin."
+  },
+  "yourFeedback": {
+    "message": "Geri bildiriminiz"
+  },
+  "feedbackPlaceholder": {
+    "message": "Ne oldu, ya da ne görmek istersiniz?"
+  },
+  "writeMessage": {
+    "message": "Kısa bir mesaj yazın."
+  },
+  "nameLabel": {
+    "message": "Ad"
+  },
+  "optional": {
+    "message": "(isteğe bağlı)"
+  },
+  "emailLabel": {
+    "message": "E-postanız"
+  },
+  "emailOptional": {
+    "message": "(isteğe bağlı, yalnızca yanıt isterseniz)"
+  },
+  "emailInvalid": {
+    "message": "Bu bir e-posta adresine benzemiyor."
+  },
+  "feedbackNote": {
+    "message": "Geri bildiriminiz $1 üzerinden e-postayla geliştiriciye gönderilir. Ayrıntılar için $2."
+  },
+  "privacyPolicy": {
+    "message": "gizlilik politikası"
+  },
+  "sendFailed": {
+    "message": "Şu anda gönderilemedi. Bağlantınızı kontrol edip yeniden deneyin ya da $1."
+  },
+  "openInEmailApp": {
+    "message": "e-posta uygulamanızda açın"
+  },
+  "sending": {
+    "message": "Gönderiliyor…"
+  },
+  "thanksTitle": {
+    "message": "Geri bildiriminiz için teşekkürler"
+  },
+  "thanksBody": {
+    "message": "Gönderildi. Highlighter Plus'ı geliştirmeye yardım ettiğiniz için teşekkürler!"
+  },
+  "sendMore": {
+    "message": "Başka geri bildirim gönder"
+  }
+}

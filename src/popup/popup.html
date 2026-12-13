@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
   <title>Highlighter Plus</title>
   <meta charset="UTF-8">
@@ -86,8 +86,13 @@
 
     .header img { width: 20px; height: 20px; }
 
-    .header h1,
-    .count,
+    .header h1 {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
     .all-link {
       white-space: nowrap;
       flex-shrink: 0;
@@ -100,17 +105,11 @@
       letter-spacing: -0.01em;
     }
 
-    .count {
-      margin-left: auto;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
     .all-link {
       display: inline-flex;
       align-items: center;
       gap: 3px;
-      margin-left: 6px;
+      margin-inline-start: auto;
       padding: 4px 8px;
       border-radius: 7px;
       color: var(--accent);
@@ -322,7 +321,7 @@
 
     .export-btn {
       all: unset;
-      margin-left: auto;
+      margin-inline-start: auto;
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -345,9 +344,8 @@
   <header class="header">
     <img src="../icons/icon48.png" alt="">
     <h1>Highlighter Plus</h1>
-    <span class="count" id="highlightCount"></span>
-    <a href="../library/library.html" target="_blank" class="all-link" title="Every highlight on every page">
-      All highlights
+    <a href="../library/library.html" target="_blank" class="all-link" data-i18n-attr="title:allHighlightsHint">
+      <span data-i18n="allHighlights">All highlights</span>
       <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
     </a>
   </header>
@@ -356,27 +354,28 @@
     <div id="loading-state" class="loading-state hidden">
       <div class="spinner"></div>
     </div>
-    <div class="highlight-list" id="highlightList" role="list" aria-label="Highlights on this page" tabindex="0"></div>
+    <div class="highlight-list" id="highlightList" role="list" aria-label="Highlights on this page" data-i18n-attr="aria-label:highlightsOnThisPage" tabindex="0"></div>
   </main>
 
   <div class="rate hidden" id="ratePrompt">
-    <span>Enjoying it? A rating helps other people find it.</span>
-    <a id="rateLink" href="#" target="_blank" rel="noopener" class="rate-link">Rate it</a>
-    <button type="button" id="rateClose" class="rate-close" title="Don't ask again" aria-label="Don't ask again">
+    <span data-i18n="ratePrompt">Enjoying it? A rating helps other people find it.</span>
+    <a id="rateLink" href="#" target="_blank" rel="noopener" class="rate-link" data-i18n="rateIt">Rate it</a>
+    <button type="button" id="rateClose" class="rate-close" data-i18n-attr="title:dontAskAgain aria-label:dontAskAgain">
       <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
   </div>
 
   <footer class="footer">
-    <a href="../feedback.html" target="_blank" class="footer-link">Feedback</a>
-    <a href="../privacy-policy.html" target="_blank" class="footer-link">Privacy</a>
-    <button type="button" id="copyMarkdown" class="export-btn" title="Copy this page's highlights as Markdown" disabled>
+    <a href="../feedback.html" target="_blank" class="footer-link" data-i18n="feedback">Feedback</a>
+    <a href="../privacy-policy.html" target="_blank" class="footer-link" data-i18n="privacy">Privacy</a>
+    <button type="button" id="copyMarkdown" class="export-btn" data-i18n-attr="title:copyPageMarkdownHint" disabled>
       <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
-      <span>Copy as Markdown</span>
+      <span data-i18n="copyMarkdown">Copy as Markdown</span>
     </button>
   </footer>
 
   <script src="../shared/url.js"></script>
+  <script src="../shared/i18n.js"></script>
   <script src="../shared/highlights.js"></script>
   <script src="popup.js"></script>
 </body>

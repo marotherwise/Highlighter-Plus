@@ -1,3 +1,5 @@
+translatePage();
+
 document.addEventListener('DOMContentLoaded', async () => {
   try {
     // Get current tab
@@ -6,7 +8,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Check if we can inject content scripts on this tab
     // Extensions can't run on browser pages or the extension stores
     const restricted = !/^(https?|file):/.test(tab?.url || '') ||
-      /^https:\/\/(chromewebstore\.google\.com|chrome\.google\.com\/webstore|microsoftedge\.microsoft\.com\/addons)/.test(tab.url);
+      /^https:\/\/(chromewebstore\.google\.com|chrome\.google\.com\/webstore|microsoftedge\.microsoft\.com\/addons|addons\.mozilla\.org)/.test(tab.url);
     if (restricted) {
       showRestrictedPageMessage();
       return;
@@ -74,7 +76,6 @@ async function loadHighlights() {
 function renderHighlights(tab, url, highlights) {
   const highlightList = document.getElementById('highlightList');
   setupMarkdownExport(tab, highlights);
-  setCount(highlights.length);
 
   if (highlights.length === 0) {
     showEmptyState();
@@ -85,10 +86,6 @@ function renderHighlights(tab, url, highlights) {
   sortByPagePosition(highlights).forEach(highlight => {
     highlightList.appendChild(createHighlightElement(tab, url, highlight));
   });
-}
-
-function setCount(n) {
-  document.getElementById('highlightCount').textContent = n ? `${n} here` : '';
 }
 
 
@@ -104,7 +101,7 @@ function createHighlightElement(tab, url, highlight) {
       <p class="highlight-text">${escapeHtml(highlight.text)}</p>
       <time class="highlight-meta" title="${escapeHtml(new Date(Number(highlight.timestamp)).toLocaleString())}">${formatWhen(highlight.timestamp)}</time>
     </div>
-    <button type="button" class="delete-btn" title="Delete highlight" aria-label="Delete highlight">${TRASH_ICON}</button>
+    <button type="button" class="delete-btn" title="${escapeHtml(t('deleteHighlight'))}" aria-label="${escapeHtml(t('deleteHighlight'))}">${TRASH_ICON}</button>
   `;
 
   item.querySelector('.delete-btn').addEventListener('click', async () => {
@@ -135,23 +132,21 @@ function createHighlightElement(tab, url, highlight) {
 const EMPTY_ICON = '<svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l-6 6v3h9l3-3"/><path d="M22 12l-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>';
 
 function showEmptyState() {
-  setCount(0);
   document.getElementById('highlightList').innerHTML = `
     <div class="empty-state">
       ${EMPTY_ICON}
-      <p>No highlights on this page yet</p>
-      <p>Select some text to start.</p>
+      <p>${escapeHtml(t('emptyPageTitle'))}</p>
+      <p>${escapeHtml(t('emptyPageBody'))}</p>
     </div>`;
 }
 
 
 function showRestrictedPageMessage() {
-  setCount(0);
   document.getElementById('highlightList').innerHTML = `
     <div class="empty-state">
       ${EMPTY_ICON}
-      <p>Can't highlight on this page</p>
-      <p>Browser pages and the Web Store don't allow extensions.</p>
+      <p>${escapeHtml(t('restrictedTitle'))}</p>
+      <p>${escapeHtml(t('restrictedBody'))}</p>
     </div>`;
 }
 
@@ -164,12 +159,12 @@ function setupMarkdownExport(tab, highlights) {
   button.onclick = async () => {
     try {
       await navigator.clipboard.writeText(highlightsToMarkdown(tab.title, tab.url, highlights));
-      label.textContent = 'Copied!';
+      label.textContent = t('copied');
     } catch (error) {
       console.error('Error copying Markdown:', error);
-      label.textContent = 'Copy failed';
+      label.textContent = t('copyFailed');
     }
-    setTimeout(() => { label.textContent = 'Copy as Markdown'; }, 1500);
+    setTimeout(() => { label.textContent = t('copyMarkdown'); }, 1500);
   };
 }
 

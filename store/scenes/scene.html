@@ -27,6 +27,8 @@
     background: #fff; border-radius: 6px; box-shadow: 0 0 0 1px #d8d3c8, 0 2px 0 #d8d3c8;
   }
 
+  .rtl .caption { direction: rtl; }
+  .rtl .brand { right: auto; left: 80px; }
   .brand { position: absolute; right: 80px; top: 60px; display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; }
   .brand img { width: 30px; height: 30px; }
 
@@ -89,15 +91,13 @@
 <script>
   const q = new URLSearchParams(location.search);
   const scene = q.get('scene') || 'select';
-  const COPY = {
-    select: ['Highlight anything you read.', 'Select text, then pick one of five colors, or strike it through.'],
-    menu: ['Change your mind any time.', 'Right-click a highlight to change its color, copy it or delete it.'],
-    popup: ['Every highlight on the page, in one list.', 'Click the toolbar icon to see them, delete them, or copy them all as Markdown.'],
-    library: ['All your highlights, in one place.', 'Search every page you have highlighted, filter by color, and copy it all as Markdown.'],
-    context: ['Right-click, or use the keyboard.', 'Highlight from the right-click menu, or press <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>H</kbd> to use your last color.']
-  };
+  const lang = q.get('lang') || 'en';
+  const loadJson = url => { const x = new XMLHttpRequest(); x.open('GET', url, false); x.send(); return JSON.parse(x.responseText); };
+  const KEYS = '<kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>H</kbd>';
+  const COPY = loadJson('captions.json')[lang];
+  if (lang === 'ar') document.body.classList.add('rtl');
   document.getElementById('title').textContent = COPY[scene][0];
-  document.getElementById('sub').innerHTML = COPY[scene][1];
+  document.getElementById('sub').innerHTML = COPY[scene][1].replace('{keys}', KEYS);
 
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const frame = document.getElementById('page');
@@ -116,7 +116,8 @@
   function extensionChrome() {
     const page = frame.contentWindow;
     return {
-      runtime: { getManifest: () => ({ version: '1.1.0' }), getURL: p => p },
+      i18n: window.__hpI18n,
+      runtime: { getManifest: () => ({ version: '1.2.0' }), getURL: p => p },
       tabs: {
         query: async () => [{ id: 1, url: page.location.href, title: page.document.title }],
         sendMessage: (id, msg) => new Promise(res => window.__hpListener(msg, {}, res))
@@ -182,19 +183,32 @@
     const rect = page.getSelection().getRangeAt(0).getBoundingClientRect();
     const box = frame.getBoundingClientRect();
     const x = box.left + rect.left + 40, y = box.top + rect.bottom + 4;
-    const colors = [['Yellow', '#fcd34d'], ['Green', '#6ee7a0'], ['Blue', '#7cc4fa'], ['Pink', '#f9a8d4'], ['Purple', '#c4b5fd']];
+    const msg = k => window.__hpI18n.getMessage(k);
+    const colors = [[msg('colorYellow'), '#fcd34d'], [msg('colorGreen'), '#6ee7a0'], [msg('colorBlue'), '#7cc4fa'], [msg('colorPink'), '#f9a8d4'], [msg('colorPurple'), '#c4b5fd']];
+    // The browser's own menu items, as the browser shows them in each language
+    const BROWSER = {
+      en: ['Copy', 'Copy link to highlight', 'Print…', 'Inspect'],
+      es: ['Copiar', 'Copiar enlace al texto destacado', 'Imprimir…', 'Inspeccionar'],
+      pt_BR: ['Copiar', 'Copiar link para destaque', 'Imprimir…', 'Inspecionar'],
+      de: ['Kopieren', 'Link zur Hervorhebung kopieren', 'Drucken…', 'Untersuchen'],
+      fr: ['Copier', 'Copier le lien vers le passage', 'Imprimer…', 'Inspecter'],
+      ar: ['نسخ', 'نسخ رابط إلى النص المميّز', 'طباعة…', 'فحص'],
+      tr: ['Kopyala', 'Vurgulanan metnin bağlantısını kopyala', 'Yazdır…', 'İncele'],
+      id: ['Salin', 'Salin link ke sorotan', 'Cetak…', 'Periksa'],
+      ja: ['コピー', 'ハイライトへのリンクをコピー', '印刷…', '検証']
+    }[lang];
 
     const menu = document.createElement('div');
     menu.className = 'menu';
     menu.style.left = x + 'px'; menu.style.top = y + 'px';
     menu.innerHTML = `
-      <div class="item"><span class="ic"></span><span class="grow">Copy</span><span class="muted">Ctrl+C</span></div>
-      <div class="item"><span class="ic"></span><span class="grow">Copy link to highlight</span></div>
+      <div class="item"><span class="ic"></span><span class="grow">${BROWSER[0]}</span><span class="muted">Ctrl+C</span></div>
+      <div class="item"><span class="ic"></span><span class="grow">${BROWSER[1]}</span></div>
       <hr>
-      <div class="item active"><span class="ic"><img src="/src/icons/icon16.png" alt=""></span><span class="grow">Highlight</span><span class="chev">›</span></div>
+      <div class="item active"><span class="ic"><img src="/src/icons/icon16.png" alt=""></span><span class="grow">${msg('menuHighlight')}</span><span class="chev">›</span></div>
       <hr>
-      <div class="item"><span class="ic"></span><span class="grow">Print…</span><span class="muted">Ctrl+P</span></div>
-      <div class="item"><span class="ic"></span><span class="grow">Inspect</span></div>`;
+      <div class="item"><span class="ic"></span><span class="grow">${BROWSER[2]}</span><span class="muted">Ctrl+P</span></div>
+      <div class="item"><span class="ic"></span><span class="grow">${BROWSER[3]}</span></div>`;
     document.body.appendChild(menu);
 
     const sub = document.createElement('div');
@@ -204,7 +218,7 @@
     sub.style.minWidth = '178px';
     sub.innerHTML = colors.map(([n, c], i) =>
       `<div class="item${i === 0 ? ' active' : ''}"><span class="ic"><span class="dot" style="background:${c}"></span></span><span class="grow">${n}</span></div>`).join('') +
-      `<div class="item"><span class="ic" style="color:#dc2626;font-weight:700;text-decoration:line-through;font-family:Georgia,serif">S</span><span class="grow">Strikethrough</span></div>`;
+      `<div class="item"><span class="ic" style="color:#dc2626;font-weight:700;text-decoration:line-through;font-family:Georgia,serif">S</span><span class="grow">${msg('colorStrike')}</span></div>`;
     document.body.appendChild(sub);
   }
 </script>

@@ -1,0 +1,236 @@
+{
+  "extName": {
+    "message": "Highlighter Plus – Surligneur"
+  },
+  "extDescription": {
+    "message": "Surlignez du texte sur n'importe quel site en cinq couleurs ou barré. Tout reste sur votre appareil et revient à votre retour."
+  },
+  "commandHighlight": {
+    "message": "Surligner le texte sélectionné avec la dernière couleur"
+  },
+  "colorYellow": {
+    "message": "Jaune"
+  },
+  "colorGreen": {
+    "message": "Vert"
+  },
+  "colorBlue": {
+    "message": "Bleu"
+  },
+  "colorPink": {
+    "message": "Rose"
+  },
+  "colorPurple": {
+    "message": "Violet"
+  },
+  "colorStrike": {
+    "message": "Barré"
+  },
+  "menuHighlight": {
+    "message": "Surligner"
+  },
+  "markWith": {
+    "message": "Surligner : $1"
+  },
+  "changeTo": {
+    "message": "Changer en : $1"
+  },
+  "highlightOptions": {
+    "message": "Options du surlignage"
+  },
+  "copyText": {
+    "message": "Copier le texte"
+  },
+  "deleteHighlight": {
+    "message": "Supprimer le surlignage"
+  },
+  "allHighlights": {
+    "message": "Tous les surlignages"
+  },
+  "allHighlightsHint": {
+    "message": "Tous les surlignages de toutes les pages"
+  },
+  "highlightsOnThisPage": {
+    "message": "Surlignages de cette page"
+  },
+  "ratePrompt": {
+    "message": "Vous aimez ? Une note aide d'autres personnes à le trouver."
+  },
+  "rateIt": {
+    "message": "Noter"
+  },
+  "dontAskAgain": {
+    "message": "Ne plus demander"
+  },
+  "feedback": {
+    "message": "Avis"
+  },
+  "privacy": {
+    "message": "Confidentialité"
+  },
+  "copyMarkdown": {
+    "message": "Copier en Markdown"
+  },
+  "copyPageMarkdownHint": {
+    "message": "Copier les surlignages de cette page en Markdown"
+  },
+  "copied": {
+    "message": "Copié !"
+  },
+  "copyFailed": {
+    "message": "Échec de la copie"
+  },
+  "emptyPageTitle": {
+    "message": "Aucun surlignage sur cette page"
+  },
+  "emptyPageBody": {
+    "message": "Sélectionnez du texte pour commencer."
+  },
+  "restrictedTitle": {
+    "message": "Impossible de surligner sur cette page"
+  },
+  "restrictedBody": {
+    "message": "Les pages du navigateur et les boutiques d'extensions n'autorisent pas les extensions."
+  },
+  "justNow": {
+    "message": "à l'instant"
+  },
+  "libraryTitle": {
+    "message": "Tous les surlignages – Highlighter Plus"
+  },
+  "highlightsOne": {
+    "message": "$1 surlignage"
+  },
+  "highlightsOther": {
+    "message": "$1 surlignages"
+  },
+  "pagesOne": {
+    "message": "$1 page"
+  },
+  "pagesOther": {
+    "message": "$1 pages"
+  },
+  "summary": {
+    "message": "$1 sur $2"
+  },
+  "searchPlaceholder": {
+    "message": "Rechercher dans les surlignages et les pages"
+  },
+  "filterByColor": {
+    "message": "Filtrer par couleur"
+  },
+  "filterAll": {
+    "message": "Tous"
+  },
+  "copyShownHint": {
+    "message": "Copier les surlignages affichés en Markdown"
+  },
+  "libraryEmptyTitle": {
+    "message": "Aucun surlignage pour l'instant"
+  },
+  "libraryEmptyBody": {
+    "message": "Sélectionnez du texte sur n'importe quelle page web et choisissez une couleur. Tout ce que vous surlignez apparaît ici."
+  },
+  "noMatchTitle": {
+    "message": "Aucun résultat"
+  },
+  "noMatchBody": {
+    "message": "Essayez un autre mot ou une autre couleur."
+  },
+  "rateExtension": {
+    "message": "Noter Highlighter Plus"
+  },
+  "storedOnDevice": {
+    "message": "Enregistré uniquement sur cet appareil"
+  },
+  "feedbackPageTitle": {
+    "message": "Avis – Highlighter Plus"
+  },
+  "sendFeedback": {
+    "message": "Envoyer un avis"
+  },
+  "feedbackIntro": {
+    "message": "Vous avez trouvé un bug ou vous avez une idée ? Dites-le-nous."
+  },
+  "ratingQuestion": {
+    "message": "Quelle note donnez-vous à Highlighter Plus ?"
+  },
+  "rating": {
+    "message": "Note"
+  },
+  "starsOutOfFive": {
+    "message": "$1 sur 5"
+  },
+  "pickRating": {
+    "message": "Choisissez une note."
+  },
+  "feedbackType": {
+    "message": "Type d'avis"
+  },
+  "chooseOne": {
+    "message": "Choisir"
+  },
+  "typeBug": {
+    "message": "Signaler un bug"
+  },
+  "typeFeature": {
+    "message": "Idée de fonctionnalité"
+  },
+  "typeImprovement": {
+    "message": "Amélioration"
+  },
+  "typeOther": {
+    "message": "Autre"
+  },
+  "chooseType": {
+    "message": "Choisissez un type."
+  },
+  "yourFeedback": {
+    "message": "Votre avis"
+  },
+  "feedbackPlaceholder": {
+    "message": "Que s'est-il passé, ou qu'aimeriez-vous voir ?"
+  },
+  "writeMessage": {
+    "message": "Écrivez un court message."
+  },
+  "nameLabel": {
+    "message": "Nom"
+  },
+  "optional": {
+    "message": "(facultatif)"
+  },
+  "emailLabel": {
+    "message": "Votre e-mail"
+  },
+  "emailOptional": {
+    "message": "(facultatif, seulement si vous voulez une réponse)"
+  },
+  "emailInvalid": {
+    "message": "Cela ne ressemble pas à une adresse e-mail."
+  },
+  "feedbackNote": {
+    "message": "Votre avis est envoyé au développeur par e-mail via $1. Voir la $2."
+  },
+  "privacyPolicy": {
+    "message": "politique de confidentialité"
+  },
+  "sendFailed": {
+    "message": "Envoi impossible pour le moment. Vérifiez votre connexion et réessayez, ou $1."
+  },
+  "openInEmailApp": {
+    "message": "ouvrez-le dans votre messagerie"
+  },
+  "sending": {
+    "message": "Envoi…"
+  },
+  "thanksTitle": {
+    "message": "Merci pour votre avis"
+  },
+  "thanksBody": {
+    "message": "C'est envoyé. Merci d'aider à améliorer Highlighter Plus !"
+  },
+  "sendMore": {
+    "message": "Envoyer un autre avis"
+  }
+}

@@ -9,15 +9,16 @@ function sortByPagePosition(highlights) {
   });
 }
 
-// "just now", "5 min ago", "3 hr ago", then a short date
+// "just now", "5 min ago", "3 hr ago", then a short date, in the browser's language
+const relativeTime = new Intl.RelativeTimeFormat(chrome.i18n.getUILanguage(), { style: 'short' });
 function formatWhen(timestamp) {
   const ms = Date.now() - Number(timestamp);
   const min = Math.round(ms / 60000);
-  if (min < 1) return 'just now';
-  if (min < 60) return `${min} min ago`;
+  if (min < 1) return t('justNow');
+  if (min < 60) return relativeTime.format(-min, 'minute');
   const hr = Math.round(min / 60);
-  if (hr < 24) return `${hr} hr ago`;
-  return new Date(Number(timestamp)).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
+  if (hr < 24) return relativeTime.format(-hr, 'hour');
+  return new Date(Number(timestamp)).toLocaleDateString(chrome.i18n.getUILanguage(), { month: 'short', day: 'numeric', year: 'numeric' });
 }
 
 function escapeHtml(unsafe) {

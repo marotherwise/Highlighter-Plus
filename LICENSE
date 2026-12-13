@@ -20,21 +20,8 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-## Third-Party Licenses
+## Third-party licenses
 
-This project includes the following third-party software:
-
-### jsPDF
-Copyright (c) 2010-2021 James Hall, https://github.com/MrRio/jsPDF
-Licensed under the MIT License.
-
-### Chrome Extension APIs
-Copyright (c) Google Inc. All rights reserved.
-Used under the terms of the Chrome App/Extension APIs License.
-
----
-
-Note: This license applies to the Highlighter Plus extension code and documentation. 
-Icons and other visual assets may be subject to different licenses.
-
-For questions about licensing, please contact: omar.alhami@outlook.com
+### Noto Sans
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)
+Licensed under the SIL Open Font License, Version 1.1 (https://openfontlicense.org).

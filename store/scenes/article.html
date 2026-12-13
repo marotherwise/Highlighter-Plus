@@ -45,7 +45,22 @@
   // with the scene page, so the real popup can read what this page saved.
   const T = window.top;
   T.__hpStore = T.__hpStore || {};
+  // Messages for the language the scene asks for (?lang=de), loaded before the content script runs
+  if (!T.__hpI18n) {
+    const lang = new URLSearchParams(T.location.search).get('lang') || 'en';
+    const xhr = new XMLHttpRequest();
+    xhr.open('GET', `/src/_locales/${lang}/messages.json`, false);
+    xhr.send();
+    const messages = JSON.parse(xhr.responseText);
+    T.__hpI18n = {
+      getUILanguage: () => lang.replace('_', '-'),
+      getMessage: (key, subs = []) => key === '@@bidi_dir'
+        ? (lang === 'ar' ? 'rtl' : 'ltr')
+        : (messages[key]?.message.replace(/\$(\d)/g, (_, n) => subs[n - 1] ?? '') ?? '')
+    };
+  }
   window.chrome = {
+    i18n: T.__hpI18n,
     runtime: { id: 'demo', lastError: null, getURL: p => p,
       onMessage: { addListener: fn => { T.__hpListener = fn; } } },
     storage: { local: {
@@ -122,7 +137,7 @@
       target.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true, button: 2, clientX: rect.left + 20, clientY: rect.top + 10 }));
     }
     if (scene === 'context') {
-      scrollToText('A mark in the margin', 40);
+      scrollToText('Most of what we read', 30);
       await sleep(50);
       select('Old habits still work on a screen.');
       document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));

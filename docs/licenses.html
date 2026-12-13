@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Licenses - Highlighter Plus</title>
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --text: #18181b;
+      --muted: #52525b;
+      --line: #e4e4e7;
+      --accent: #5b48d6;
+      --note: #f4f2ff;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #18181b;
+        --surface: #232326;
+        --text: #f4f4f5;
+        --muted: #a1a1aa;
+        --line: #33333a;
+        --accent: #a497f9;
+        --note: #2a2740;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 48px 20px 64px;
+      background: var(--bg);
+      color: var(--text);
+      font: 15px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 40px 44px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 16px 12px 40px; }
+      main { padding: 28px 22px; }
+    }
+
+    .eyebrow {
+      margin: 0 0 6px;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 28px;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .updated {
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    h2 {
+      margin: 36px 0 10px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      font-size: 18px;
+      letter-spacing: -0.01em;
+    }
+
+    p, ul { margin: 0 0 12px; }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    li::marker { color: var(--muted); }
+
+    .summary {
+      margin: 0 0 8px;
+      padding: 16px 20px;
+      background: var(--note);
+      border-radius: 10px;
+    }
+
+    .summary p:last-child { margin-bottom: 0; }
+
+    code {
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--note);
+      font-size: 0.9em;
+    }
+
+    a { color: var(--accent); text-underline-offset: 2px; }
+  
+    .legal-nav {
+      max-width: 720px;
+      margin: 20px auto 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .legal-nav a { color: var(--muted); }
+    .legal-nav a[aria-current] { color: var(--text); font-weight: 600; text-decoration: none; }
+    pre {
+      white-space: pre-wrap;
+      font: 13px/1.6 ui-monospace, Consolas, monospace;
+      padding: 16px 20px;
+      background: var(--note);
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">Highlighter Plus</p>
+    <h1>Licenses</h1>
+    <p class="updated">The extension's own license and the third-party software it includes.</p>
+
+    <h2>Highlighter Plus (MIT License)</h2>
+    <pre>Copyright (c) 2024-2026 Omar Alhami - Highlighter Plus
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre>
+
+    <h2>Noto Sans font (SIL Open Font License 1.1)</h2>
+    <p>The extension and this website use the Noto Sans font, Copyright 2022 The Noto Project Authors (<a href="https://github.com/notofonts/latin-greek-cyrillic">github.com/notofonts/latin-greek-cyrillic</a>). It is licensed under the <a href="https://openfontlicense.org/open-font-license-official-text/">SIL Open Font License, Version 1.1</a>.</p>
+
+    <h2>Trademarks</h2>
+    <p>Chrome and Chrome Web Store are trademarks of Google LLC. Firefox is a trademark of the Mozilla Foundation. Microsoft Edge is a trademark of Microsoft Corporation. Highlighter Plus is not affiliated with or endorsed by them.</p>
+
+    <h2>Contact</h2>
+    <p>Questions about licensing: <a href="mailto:omar.alhami@outlook.com">omar.alhami@outlook.com</a></p>
+  </main>
+  <nav class="legal-nav" aria-label="Legal">
+    <a href="https://marotherwise.github.io/Highlighter-Plus/">Highlighter Plus</a>
+    <a href="https://marotherwise.github.io/Highlighter-Plus/privacy-policy.html">Privacy policy</a>
+    <a href="https://marotherwise.github.io/Highlighter-Plus/terms.html">Terms of use</a>
+    <a href="https://marotherwise.github.io/Highlighter-Plus/licenses.html" aria-current="page">Licenses</a>
+  </nav>
+</body>
+</html>

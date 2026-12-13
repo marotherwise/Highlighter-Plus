@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
-  <title>Feedback - Highlighter Plus</title>
+  <title data-i18n="feedbackPageTitle">Feedback – Highlighter Plus</title>
   <style>
     @font-face {
       font-family: 'Noto Sans';
@@ -137,12 +137,14 @@
 
     select {
       appearance: none;
-      padding-right: 36px;
+      padding-inline-end: 36px;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2371717a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
       background-repeat: no-repeat;
       background-position: right 10px center;
       background-size: 16px;
     }
+
+    [dir="rtl"] select { background-position: left 10px center; }
 
     /* Star rating: five radio buttons shown as stars */
     .stars { display: inline-flex; flex-direction: row-reverse; gap: 2px; }
@@ -238,72 +240,73 @@
 <body>
   <main>
     <p class="eyebrow">Highlighter Plus</p>
-    <h1>Send feedback</h1>
-    <p class="intro">Found a bug or have an idea? Tell us below.</p>
+    <h1 data-i18n="sendFeedback">Send feedback</h1>
+    <p class="intro" data-i18n="feedbackIntro">Found a bug or have an idea? Tell us below.</p>
 
     <form id="feedbackForm" novalidate>
       <fieldset class="field" id="ratingField">
-        <legend>How would you rate Highlighter Plus?</legend>
+        <legend data-i18n="ratingQuestion">How would you rate Highlighter Plus?</legend>
         <!-- Listed 5 to 1: the row is reversed so hovering a star lights it and the ones before it -->
-        <div class="stars" role="radiogroup" aria-label="Rating">
-          <input type="radio" name="rating" id="star5" value="5"><label for="star5" title="5 stars" aria-label="5 stars">★</label>
-          <input type="radio" name="rating" id="star4" value="4"><label for="star4" title="4 stars" aria-label="4 stars">★</label>
-          <input type="radio" name="rating" id="star3" value="3"><label for="star3" title="3 stars" aria-label="3 stars">★</label>
-          <input type="radio" name="rating" id="star2" value="2"><label for="star2" title="2 stars" aria-label="2 stars">★</label>
-          <input type="radio" name="rating" id="star1" value="1"><label for="star1" title="1 star" aria-label="1 star">★</label>
+        <div class="stars" role="radiogroup" data-i18n-attr="aria-label:rating">
+          <input type="radio" name="rating" id="star5" value="5"><label for="star5" data-stars="5">★</label>
+          <input type="radio" name="rating" id="star4" value="4"><label for="star4" data-stars="4">★</label>
+          <input type="radio" name="rating" id="star3" value="3"><label for="star3" data-stars="3">★</label>
+          <input type="radio" name="rating" id="star2" value="2"><label for="star2" data-stars="2">★</label>
+          <input type="radio" name="rating" id="star1" value="1"><label for="star1" data-stars="1">★</label>
         </div>
-        <p class="error" id="ratingError">Pick a rating.</p>
+        <p class="error" id="ratingError" data-i18n="pickRating">Pick a rating.</p>
       </fieldset>
 
       <div class="field" id="categoryField">
-        <label for="category">Type of feedback</label>
+        <label for="category" data-i18n="feedbackType">Type of feedback</label>
         <select id="category" aria-describedby="categoryError">
-          <option value="">Choose one</option>
-          <option value="Bug report">Bug report</option>
-          <option value="Feature idea">Feature idea</option>
-          <option value="Improvement">Improvement</option>
-          <option value="Other">Other</option>
+          <option value="" data-i18n="chooseOne">Choose one</option>
+          <option value="Bug report" data-i18n="typeBug">Bug report</option>
+          <option value="Feature idea" data-i18n="typeFeature">Feature idea</option>
+          <option value="Improvement" data-i18n="typeImprovement">Improvement</option>
+          <option value="Other" data-i18n="typeOther">Other</option>
         </select>
-        <p class="error" id="categoryError">Choose a type.</p>
+        <p class="error" id="categoryError" data-i18n="chooseType">Choose a type.</p>
       </div>
 
       <div class="field" id="messageField">
-        <label for="message">Your feedback</label>
-        <textarea id="message" placeholder="What happened, or what would you like to see?" aria-describedby="messageError"></textarea>
-        <p class="error" id="messageError">Write a short message.</p>
+        <label for="message" data-i18n="yourFeedback">Your feedback</label>
+        <textarea id="message" placeholder="What happened, or what would you like to see?" data-i18n-attr="placeholder:feedbackPlaceholder" aria-describedby="messageError"></textarea>
+        <p class="error" id="messageError" data-i18n="writeMessage">Write a short message.</p>
       </div>
 
       <div class="field">
-        <label for="name">Name <span class="optional">(optional)</span></label>
+        <label for="name"><span data-i18n="nameLabel">Name</span> <span class="optional" data-i18n="optional">(optional)</span></label>
         <input type="text" id="name" autocomplete="name">
       </div>
 
       <div class="field" id="emailField">
-        <label for="email">Your email <span class="optional">(optional, only if you'd like a reply)</span></label>
+        <label for="email"><span data-i18n="emailLabel">Your email</span> <span class="optional" data-i18n="emailOptional">(optional, only if you'd like a reply)</span></label>
         <input type="text" id="email" inputmode="email" autocomplete="email" aria-describedby="emailError">
-        <p class="error" id="emailError">This doesn't look like an email address.</p>
+        <p class="error" id="emailError" data-i18n="emailInvalid">This doesn't look like an email address.</p>
       </div>
 
-      <p class="note">Your feedback is sent to the developer by email through <a href="https://formsubmit.co" target="_blank" rel="noopener">FormSubmit</a>. See the <a href="privacy-policy.html#feedback" target="_blank">privacy policy</a>.</p>
+      <p class="note" id="feedbackNote">Your feedback is sent to the developer by email through <a href="https://formsubmit.co" target="_blank" rel="noopener">FormSubmit</a>. See the <a href="privacy-policy.html#feedback" target="_blank" data-i18n="privacyPolicy">privacy policy</a>.</p>
 
       <p class="send-error" id="sendError" role="alert" hidden>
         Couldn't send right now. Check your connection and try again, or
-        <button type="button" class="link" id="mailFallback">open it in your email app</button>.
+        <button type="button" class="link" id="mailFallback" data-i18n="openInEmailApp">open it in your email app</button>.
       </p>
 
-      <button type="submit" class="button" id="sendButton">Send feedback</button>
+      <button type="submit" class="button" id="sendButton" data-i18n="sendFeedback">Send feedback</button>
     </form>
 
     <div class="done" id="successMessage" role="status">
       <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>
-      <h2>Thanks for your feedback</h2>
-      <p>It's been sent. Thank you for helping improve Highlighter Plus!</p>
+      <h2 data-i18n="thanksTitle">Thanks for your feedback</h2>
+      <p data-i18n="thanksBody">It's been sent. Thank you for helping improve Highlighter Plus!</p>
       <div class="actions">
-        <button type="button" class="button secondary" id="sendAnother">Send more feedback</button>
+        <button type="button" class="button secondary" id="sendAnother" data-i18n="sendMore">Send more feedback</button>
       </div>
     </div>
   </main>
 
+  <script src="shared/i18n.js"></script>
   <script src="feedback.js"></script>
 </body>
 </html>

@@ -1,0 +1,65 @@
+{
+  "en": {
+    "select": ["Highlight anything you read.", "Select text, then pick one of five colors, or strike it through."],
+    "menu": ["Change your mind any time.", "Right-click a highlight to change its color, copy it or delete it."],
+    "popup": ["Every highlight on the page, in one list.", "Click the toolbar icon to see them, delete them, or copy them all as Markdown."],
+    "library": ["All your highlights, in one place.", "Search every page you have highlighted, filter by color, and copy it all as Markdown."],
+    "context": ["Right-click, or use the keyboard.", "Highlight from the right-click menu, or press {keys} to use your last color."]
+  },
+  "es": {
+    "select": ["Resalta todo lo que lees.", "Selecciona texto y elige uno de cinco colores, o táchalo."],
+    "menu": ["Cambia de opinión cuando quieras.", "Haz clic derecho en un resaltado para cambiar su color, copiarlo o eliminarlo."],
+    "popup": ["Todos los resaltados de la página, en una lista.", "Haz clic en el icono para verlos, eliminarlos o copiarlos todos como Markdown."],
+    "library": ["Todos tus resaltados, en un solo lugar.", "Busca en todas las páginas que has resaltado, filtra por color y cópialo todo como Markdown."],
+    "context": ["Con clic derecho o con el teclado.", "Resalta desde el menú contextual, o pulsa {keys} para usar tu último color."]
+  },
+  "pt_BR": {
+    "select": ["Destaque tudo o que você lê.", "Selecione um texto e escolha uma de cinco cores, ou risque-o."],
+    "menu": ["Mude de ideia quando quiser.", "Clique com o botão direito num destaque para mudar a cor, copiar ou excluir."],
+    "popup": ["Todos os destaques da página, numa lista.", "Clique no ícone para vê-los, excluí-los ou copiar todos como Markdown."],
+    "library": ["Todos os seus destaques, num só lugar.", "Pesquise todas as páginas que você destacou, filtre por cor e copie tudo como Markdown."],
+    "context": ["Com o botão direito ou pelo teclado.", "Destaque pelo menu do botão direito, ou aperte {keys} para usar a última cor."]
+  },
+  "de": {
+    "select": ["Markiere alles, was du liest.", "Text auswählen, dann eine von fünf Farben wählen oder durchstreichen."],
+    "menu": ["Jederzeit umentscheiden.", "Rechtsklick auf eine Markierung: Farbe ändern, kopieren oder löschen."],
+    "popup": ["Alle Markierungen der Seite, in einer Liste.", "Klick auf das Symbol zeigt sie an. Löschen oder alle als Markdown kopieren."],
+    "library": ["Alle deine Markierungen an einem Ort.", "Durchsuche jede markierte Seite, filtere nach Farbe und kopiere alles als Markdown."],
+    "context": ["Per Rechtsklick oder Tastatur.", "Markiere über das Kontextmenü, oder drück {keys} für deine letzte Farbe."]
+  },
+  "fr": {
+    "select": ["Surlignez tout ce que vous lisez.", "Sélectionnez du texte, puis choisissez une des cinq couleurs, ou barrez-le."],
+    "menu": ["Changez d'avis quand vous voulez.", "Clic droit sur un surlignage pour changer sa couleur, le copier ou le supprimer."],
+    "popup": ["Tous les surlignages de la page, en une liste.", "Cliquez sur l'icône pour les voir, les supprimer ou tout copier en Markdown."],
+    "library": ["Tous vos surlignages, au même endroit.", "Cherchez dans toutes les pages surlignées, filtrez par couleur et copiez tout en Markdown."],
+    "context": ["Clic droit, ou clavier.", "Surlignez depuis le menu contextuel, ou appuyez sur {keys} pour la dernière couleur."]
+  },
+  "ar": {
+    "select": ["ميّز كل ما تقرؤه.", "حدّد النص، ثم اختر واحدًا من خمسة ألوان، أو اشطبه."],
+    "menu": ["غيّر رأيك متى شئت.", "انقر بزر الفأرة الأيمن على التمييز لتغيير لونه أو نسخه أو حذفه."],
+    "popup": ["كل تمييزات الصفحة في قائمة واحدة.", "انقر على أيقونة الإضافة لعرضها أو حذفها أو نسخها كلها بصيغة Markdown."],
+    "library": ["كل تمييزاتك في مكان واحد.", "ابحث في كل صفحة ميّزتها، وصفِّ حسب اللون، وانسخ كل شيء بصيغة Markdown."],
+    "context": ["بالنقر الأيمن أو من لوحة المفاتيح.", "ميّز من قائمة النقر الأيمن، أو اضغط {keys} لاستخدام آخر لون."]
+  },
+  "tr": {
+    "select": ["Okuduğunuz her şeyi vurgulayın.", "Metni seçin, sonra beş renkten birini seçin ya da üstünü çizin."],
+    "menu": ["Fikriniz değişirse sorun değil.", "Bir vurguya sağ tıklayıp rengini değiştirin, kopyalayın ya da silin."],
+    "popup": ["Sayfadaki tüm vurgular, tek listede.", "Görmek, silmek ya da hepsini Markdown olarak kopyalamak için simgeye tıklayın."],
+    "library": ["Tüm vurgularınız tek bir yerde.", "Vurguladığınız her sayfada arayın, renge göre filtreleyin, hepsini Markdown olarak kopyalayın."],
+    "context": ["Sağ tıkla ya da klavyeyle.", "Sağ tık menüsünden vurgulayın ya da son renk için {keys} tuşlarına basın."]
+  },
+  "id": {
+    "select": ["Tandai apa pun yang Anda baca.", "Pilih teks, lalu pilih salah satu dari lima warna, atau coret."],
+    "menu": ["Bisa berubah pikiran kapan saja.", "Klik kanan sebuah tanda untuk mengubah warnanya, menyalin, atau menghapusnya."],
+    "popup": ["Semua tanda di halaman, dalam satu daftar.", "Klik ikonnya untuk melihat, menghapus, atau menyalin semuanya sebagai Markdown."],
+    "library": ["Semua tanda Anda di satu tempat.", "Cari di semua halaman yang pernah Anda tandai, filter menurut warna, salin semua sebagai Markdown."],
+    "context": ["Klik kanan, atau pakai keyboard.", "Tandai dari menu klik kanan, atau tekan {keys} untuk warna terakhir."]
+  },
+  "ja": {
+    "select": ["読んだものに、どこでもマーカーを。", "文字を選んで5色から選ぶか、取り消し線を引くだけ。"],
+    "menu": ["あとから自由に変更。", "マークを右クリックして、色の変更・コピー・削除ができます。"],
+    "popup": ["ページ内のマークを一覧で。", "アイコンをクリックして確認・削除、まとめてMarkdownでコピー。"],
+    "library": ["すべてのマークを1か所に。", "マークしたすべてのページを検索し、色で絞り込み、Markdownでまとめてコピー。"],
+    "context": ["右クリックでも、キーボードでも。", "右クリックメニューからマーク、または {keys} で前回の色を使えます。"]
+  }
+}

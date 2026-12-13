@@ -7,7 +7,9 @@ window.__highlighterPlusLoaded = true;
 
 // The five highlight colors, plus strikethrough, which is stored and handled like a color
 const COLORS = ['yellow', 'green', 'blue', 'pink', 'purple', 'strike'];
-const markLabel = c => (c === 'strike' ? 'strikethrough' : c);
+// Color names in the browser's language, for button labels
+const msg = key => chrome.i18n.getMessage(key);
+const markLabel = c => msg(`color${c[0].toUpperCase()}${c.slice(1)}`);
 
 // Small line icons for the toolbars (24x24, drawn with the button's text color)
 const svg = paths => `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
@@ -37,9 +39,9 @@ const toolbarRoot = toolbarHost.attachShadow({ mode: 'open' });
 const toolbar = document.createElement('div');
 toolbar.className = 'hp-toolbar hp-hidden';
 toolbar.setAttribute('role', 'toolbar');
-toolbar.setAttribute('aria-label', 'Highlight');
+toolbar.setAttribute('aria-label', msg('menuHighlight'));
 toolbar.innerHTML = COLORS.map(c => {
-  const label = c === 'strike' ? 'Strikethrough' : `Highlight ${c}`;
+  const label = c === 'strike' ? markLabel(c) : chrome.i18n.getMessage('markWith', [markLabel(c)]);
   const divider = c === 'strike' ? '<span class="hp-divider" aria-hidden="true"></span>' : '';
   return `${divider}<button type="button" class="hp-mark hp-mark-${c}" data-hp-color="${c}" title="${label}" aria-label="${label}">${markButtonContent(c)}</button>`;
 }).join('');
@@ -48,15 +50,15 @@ toolbar.innerHTML = COLORS.map(c => {
 const deleteToolbar = document.createElement('div');
 deleteToolbar.className = 'hp-toolbar hp-menu hp-hidden';
 deleteToolbar.setAttribute('role', 'toolbar');
-deleteToolbar.setAttribute('aria-label', 'Highlight options');
+deleteToolbar.setAttribute('aria-label', msg('highlightOptions'));
 deleteToolbar.innerHTML = `
   ${COLORS.map(c => {
     const divider = c === 'strike' ? '<span class="hp-divider" aria-hidden="true"></span>' : '';
-    return `${divider}<button type="button" class="hp-mark hp-mark-${c} hp-swatch" data-hp-color="${c}" title="Change to ${markLabel(c)}" aria-label="Change to ${markLabel(c)}">${markButtonContent(c)}</button>`;
+    return `${divider}<button type="button" class="hp-mark hp-mark-${c} hp-swatch" data-hp-color="${c}" title="${chrome.i18n.getMessage('changeTo', [markLabel(c)])}" aria-label="${chrome.i18n.getMessage('changeTo', [markLabel(c)])}">${markButtonContent(c)}</button>`;
   }).join('')}
   <span class="hp-divider" aria-hidden="true"></span>
-  <button type="button" class="hp-icon hp-copy" title="Copy text" aria-label="Copy text">${ICONS.copy}</button>
-  <button type="button" class="hp-icon hp-delete" title="Delete highlight" aria-label="Delete highlight">${ICONS.trash}</button>
+  <button type="button" class="hp-icon hp-copy" title="${msg('copyText')}" aria-label="${msg('copyText')}">${ICONS.copy}</button>
+  <button type="button" class="hp-icon hp-delete" title="${msg('deleteHighlight')}" aria-label="${msg('deleteHighlight')}">${ICONS.trash}</button>
 `;
 
 toolbarRoot.append(toolbar, deleteToolbar);
@@ -76,7 +78,7 @@ function setCurrentColor(color) {
   chrome.storage.local.set({ lastColor: color }).catch(() => {});
 }
 
-// Add click handlers to toolbar buttons
+// Selection toolbar buttons
 toolbar.querySelectorAll('button').forEach(button => {
   button.addEventListener('click', () => {
     setCurrentColor(button.dataset.hpColor);
@@ -93,7 +95,7 @@ deleteToolbar.querySelectorAll('.hp-swatch').forEach(button => {
   });
 });
 
-// Add click handler to delete button
+// Delete
 deleteToolbar.querySelector('.hp-delete').addEventListener('click', () => {
   if (getHighlightParts(currentHighlight).length) {
     unwrapHighlight(currentHighlight);
@@ -102,7 +104,7 @@ deleteToolbar.querySelector('.hp-delete').addEventListener('click', () => {
   hideToolbars();
 });
 
-// Add click handler for copy button
+// Copy
 deleteToolbar.querySelector('.hp-copy').addEventListener('click', async () => {
   const parts = getHighlightParts(currentHighlight);
   if (parts.length) {
@@ -129,7 +131,7 @@ deleteToolbar.querySelector('.hp-copy').addEventListener('click', async () => {
   hideToolbars();
 });
 
-// Function to create highlight
+// Wrap the current selection in a highlight
 function highlightSelection() {
   const selection = window.getSelection();
   if (!selection.rangeCount) return;
@@ -206,7 +208,7 @@ function saveHighlight(highlight) {
     .finally(() => pendingSaves.delete(entry.timestamp));
 }
 
-// Handle right-click on highlights
+// Right-click on a highlight opens its menu
 document.addEventListener('contextmenu', (event) => {
   const highlight = event.target.closest('.hp-highlight');
   if (highlight) {
@@ -225,7 +227,7 @@ document.addEventListener('keydown', (event) => {
 // The toolbars are fixed on screen, so close them when the page scrolls away from the text
 window.addEventListener('scroll', () => hideToolbars(), { capture: true, passive: true });
 
-// Handle text selection
+// Show the selection toolbar after text is selected
 document.addEventListener('mouseup', (event) => {
   // Clicks on the toolbars are handled by their buttons
   if (event.composedPath().includes(toolbarHost)) return;
@@ -438,7 +440,7 @@ chrome.storage.onChanged.addListener((changes, area) => {
   }
 });
 
-// Add message listener at the top level of content.js
+// Messages from the popup and the background script
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (message.action === 'deleteHighlight') {
     // The popup already removed it from storage
@@ -465,7 +467,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   }
 });
 
-// Update the restoreHighlights function
+// Put saved highlights back on the page
 async function restoreHighlights() {
   if (!document.body) {
     throw new Error('Document body not available');
@@ -540,7 +542,7 @@ async function restoreHighlights() {
   }
 }
 
-// Update the initialization to be more robust
+// Start once the page has loaded
 let restoreAttempts = 0;
 const MAX_RESTORE_ATTEMPTS = 3;
 
@@ -808,7 +810,7 @@ function findTextRange(highlight) {
   return range;
 }
 
-// Debounce helper function
+// Run func only after calls stop for the given delay
 function debounce(func, wait) {
   let timeout;
   return function executedFunction(...args) {

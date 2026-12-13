@@ -1,0 +1,236 @@
+{
+  "extName": {
+    "message": "Highlighter Plus – Textmarker"
+  },
+  "extDescription": {
+    "message": "Markiere Text auf jeder Webseite in fünf Farben oder durchgestrichen. Alles bleibt auf deinem Gerät und ist beim Wiederkommen da."
+  },
+  "commandHighlight": {
+    "message": "Markierten Text in der zuletzt verwendeten Farbe hervorheben"
+  },
+  "colorYellow": {
+    "message": "Gelb"
+  },
+  "colorGreen": {
+    "message": "Grün"
+  },
+  "colorBlue": {
+    "message": "Blau"
+  },
+  "colorPink": {
+    "message": "Rosa"
+  },
+  "colorPurple": {
+    "message": "Lila"
+  },
+  "colorStrike": {
+    "message": "Durchgestrichen"
+  },
+  "menuHighlight": {
+    "message": "Hervorheben"
+  },
+  "markWith": {
+    "message": "Hervorheben: $1"
+  },
+  "changeTo": {
+    "message": "Ändern in: $1"
+  },
+  "highlightOptions": {
+    "message": "Optionen für die Markierung"
+  },
+  "copyText": {
+    "message": "Text kopieren"
+  },
+  "deleteHighlight": {
+    "message": "Markierung löschen"
+  },
+  "allHighlights": {
+    "message": "Alle Markierungen"
+  },
+  "allHighlightsHint": {
+    "message": "Alle Markierungen auf allen Seiten"
+  },
+  "highlightsOnThisPage": {
+    "message": "Markierungen auf dieser Seite"
+  },
+  "ratePrompt": {
+    "message": "Gefällt es dir? Eine Bewertung hilft anderen, es zu finden."
+  },
+  "rateIt": {
+    "message": "Bewerten"
+  },
+  "dontAskAgain": {
+    "message": "Nicht mehr fragen"
+  },
+  "feedback": {
+    "message": "Feedback"
+  },
+  "privacy": {
+    "message": "Datenschutz"
+  },
+  "copyMarkdown": {
+    "message": "Als Markdown kopieren"
+  },
+  "copyPageMarkdownHint": {
+    "message": "Die Markierungen dieser Seite als Markdown kopieren"
+  },
+  "copied": {
+    "message": "Kopiert!"
+  },
+  "copyFailed": {
+    "message": "Kopieren fehlgeschlagen"
+  },
+  "emptyPageTitle": {
+    "message": "Noch keine Markierungen auf dieser Seite"
+  },
+  "emptyPageBody": {
+    "message": "Wähle Text aus, um anzufangen."
+  },
+  "restrictedTitle": {
+    "message": "Auf dieser Seite kann nicht markiert werden"
+  },
+  "restrictedBody": {
+    "message": "Browserseiten und Erweiterungs-Stores lassen keine Erweiterungen zu."
+  },
+  "justNow": {
+    "message": "gerade eben"
+  },
+  "libraryTitle": {
+    "message": "Alle Markierungen – Highlighter Plus"
+  },
+  "highlightsOne": {
+    "message": "$1 Markierung"
+  },
+  "highlightsOther": {
+    "message": "$1 Markierungen"
+  },
+  "pagesOne": {
+    "message": "$1 Seite"
+  },
+  "pagesOther": {
+    "message": "$1 Seiten"
+  },
+  "summary": {
+    "message": "$1 auf $2"
+  },
+  "searchPlaceholder": {
+    "message": "Markierungen und Seiten durchsuchen"
+  },
+  "filterByColor": {
+    "message": "Nach Farbe filtern"
+  },
+  "filterAll": {
+    "message": "Alle"
+  },
+  "copyShownHint": {
+    "message": "Die angezeigten Markierungen als Markdown kopieren"
+  },
+  "libraryEmptyTitle": {
+    "message": "Noch keine Markierungen"
+  },
+  "libraryEmptyBody": {
+    "message": "Wähle auf einer beliebigen Webseite Text aus und such dir eine Farbe aus. Alles, was du markierst, erscheint hier."
+  },
+  "noMatchTitle": {
+    "message": "Keine Treffer"
+  },
+  "noMatchBody": {
+    "message": "Versuch ein anderes Wort oder eine andere Farbe."
+  },
+  "rateExtension": {
+    "message": "Highlighter Plus bewerten"
+  },
+  "storedOnDevice": {
+    "message": "Nur auf diesem Gerät gespeichert"
+  },
+  "feedbackPageTitle": {
+    "message": "Feedback – Highlighter Plus"
+  },
+  "sendFeedback": {
+    "message": "Feedback senden"
+  },
+  "feedbackIntro": {
+    "message": "Einen Fehler gefunden oder eine Idee? Schreib uns."
+  },
+  "ratingQuestion": {
+    "message": "Wie bewertest du Highlighter Plus?"
+  },
+  "rating": {
+    "message": "Bewertung"
+  },
+  "starsOutOfFive": {
+    "message": "$1 von 5"
+  },
+  "pickRating": {
+    "message": "Wähle eine Bewertung."
+  },
+  "feedbackType": {
+    "message": "Art des Feedbacks"
+  },
+  "chooseOne": {
+    "message": "Bitte wählen"
+  },
+  "typeBug": {
+    "message": "Fehlerbericht"
+  },
+  "typeFeature": {
+    "message": "Funktionsidee"
+  },
+  "typeImprovement": {
+    "message": "Verbesserung"
+  },
+  "typeOther": {
+    "message": "Sonstiges"
+  },
+  "chooseType": {
+    "message": "Wähle eine Art."
+  },
+  "yourFeedback": {
+    "message": "Dein Feedback"
+  },
+  "feedbackPlaceholder": {
+    "message": "Was ist passiert, oder was würdest du dir wünschen?"
+  },
+  "writeMessage": {
+    "message": "Schreib eine kurze Nachricht."
+  },
+  "nameLabel": {
+    "message": "Name"
+  },
+  "optional": {
+    "message": "(optional)"
+  },
+  "emailLabel": {
+    "message": "Deine E-Mail"
+  },
+  "emailOptional": {
+    "message": "(optional, nur wenn du eine Antwort möchtest)"
+  },
+  "emailInvalid": {
+    "message": "Das sieht nicht nach einer E-Mail-Adresse aus."
+  },
+  "feedbackNote": {
+    "message": "Dein Feedback wird per E-Mail über $1 an den Entwickler geschickt. Siehe $2."
+  },
+  "privacyPolicy": {
+    "message": "Datenschutzerklärung"
+  },
+  "sendFailed": {
+    "message": "Senden hat gerade nicht geklappt. Prüfe deine Verbindung und versuch es noch einmal, oder $1."
+  },
+  "openInEmailApp": {
+    "message": "öffne es in deiner E-Mail-App"
+  },
+  "sending": {
+    "message": "Wird gesendet…"
+  },
+  "thanksTitle": {
+    "message": "Danke für dein Feedback"
+  },
+  "thanksBody": {
+    "message": "Es wurde gesendet. Danke, dass du hilfst, Highlighter Plus zu verbessern!"
+  },
+  "sendMore": {
+    "message": "Weiteres Feedback senden"
+  }
+}

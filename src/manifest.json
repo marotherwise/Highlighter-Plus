@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "Highlighter Plus",
+  "default_locale": "en",
+  "name": "__MSG_extName__",
   "version": "1.2.0",
-  "description": "Highlight text on any web page in five colors or strikethrough. Highlights stay on your device and return when you come back.",
+  "description": "__MSG_extDescription__",
   "minimum_chrome_version": "102",
   "homepage_url": "https://github.com/marotherwise/Highlighter-Plus",
   "icons": {
@@ -43,7 +44,7 @@
       "suggested_key": {
         "default": "Alt+Shift+H"
       },
-      "description": "Highlight selected text in the last color used"
+      "description": "__MSG_commandHighlight__"
     }
   }
 }

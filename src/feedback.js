@@ -7,6 +7,19 @@ const SUBJECT = 'Highlighter Plus Feedback';
 const FORMSUBMIT_URL = `https://formsubmit.co/ajax/${SUPPORT_EMAIL}`;
 
 document.addEventListener('DOMContentLoaded', () => {
+  translatePage();
+  document.querySelectorAll('[data-stars]').forEach(label => {
+    const text = t('starsOutOfFive', label.dataset.stars);
+    label.title = text;
+    label.setAttribute('aria-label', text);
+  });
+  // Messages with links in them: the links keep their address, only their text is translated
+  const note = document.getElementById('feedbackNote');
+  const [formsubmitLink, policyLink] = note.querySelectorAll('a');
+  fillWithElements(note, 'feedbackNote', formsubmitLink, policyLink);
+  const sendErrorText = document.getElementById('sendError');
+  fillWithElements(sendErrorText, 'sendFailed', document.getElementById('mailFallback'));
+
   const form = document.getElementById('feedbackForm');
   const done = document.getElementById('successMessage');
   const sendButton = document.getElementById('sendButton');
@@ -102,14 +115,33 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  // Firefox asks the user before an extension sends personal data. Chrome builds have no
+  // data_collection_permissions in the manifest, so they skip this.
+  async function allowedToSend(feedback) {
+    const gecko = chrome.runtime.getManifest().browser_specific_settings?.gecko;
+    if (!gecko?.data_collection_permissions) return true;
+    const kinds = ['personalCommunications'];
+    if (feedback.name || feedback.email) kinds.push('personallyIdentifyingInfo');
+    try {
+      return await chrome.permissions.request({ data_collection: kinds });
+    } catch {
+      return true; // Firefox before 140 has no data collection permissions
+    }
+  }
+
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     const feedback = readForm();
     if (!validate(feedback)) return;
+    // Must be the first await, while the click still counts as a user action
+    if (!(await allowedToSend(feedback))) {
+      sendError.hidden = false;
+      return;
+    }
 
     sendError.hidden = true;
     sendButton.disabled = true;
-    sendButton.textContent = 'Sending…';
+    sendButton.textContent = t('sending');
     try {
       await sendFeedback(feedback);
       form.reset();
@@ -120,7 +152,7 @@ document.addEventListener('DOMContentLoaded', () => {
       sendError.hidden = false;
     } finally {
       sendButton.disabled = false;
-      sendButton.textContent = 'Send feedback';
+      sendButton.textContent = t('sendFeedback');
     }
   });
 

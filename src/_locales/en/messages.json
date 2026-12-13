@@ -1,0 +1,245 @@
+{
+  "extName": {
+    "message": "Highlighter Plus",
+    "description": "Extension name. Keep \"Highlighter Plus\"; a short local word for 'text highlighter' may follow."
+  },
+  "extDescription": {
+    "message": "Highlight text on any web page in five colors or strikethrough. Highlights stay on your device and return when you come back.",
+    "description": "Store summary, at most 132 characters."
+  },
+  "commandHighlight": {
+    "message": "Highlight selected text in the last color used"
+  },
+  "colorYellow": {
+    "message": "Yellow"
+  },
+  "colorGreen": {
+    "message": "Green"
+  },
+  "colorBlue": {
+    "message": "Blue"
+  },
+  "colorPink": {
+    "message": "Pink"
+  },
+  "colorPurple": {
+    "message": "Purple"
+  },
+  "colorStrike": {
+    "message": "Strikethrough"
+  },
+  "menuHighlight": {
+    "message": "Highlight",
+    "description": "Right-click menu item and the selection toolbar's label."
+  },
+  "markWith": {
+    "message": "Highlight: $1",
+    "description": "$1 is a color name, or Strikethrough."
+  },
+  "changeTo": {
+    "message": "Change to: $1",
+    "description": "$1 is a color name, or Strikethrough."
+  },
+  "highlightOptions": {
+    "message": "Highlight options"
+  },
+  "copyText": {
+    "message": "Copy text"
+  },
+  "deleteHighlight": {
+    "message": "Delete highlight"
+  },
+  "allHighlights": {
+    "message": "All highlights"
+  },
+  "allHighlightsHint": {
+    "message": "Every highlight on every page"
+  },
+  "highlightsOnThisPage": {
+    "message": "Highlights on this page"
+  },
+  "ratePrompt": {
+    "message": "Enjoying it? A rating helps other people find it."
+  },
+  "rateIt": {
+    "message": "Rate it"
+  },
+  "dontAskAgain": {
+    "message": "Don't ask again"
+  },
+  "feedback": {
+    "message": "Feedback"
+  },
+  "privacy": {
+    "message": "Privacy"
+  },
+  "copyMarkdown": {
+    "message": "Copy as Markdown"
+  },
+  "copyPageMarkdownHint": {
+    "message": "Copy this page's highlights as Markdown"
+  },
+  "copied": {
+    "message": "Copied!"
+  },
+  "copyFailed": {
+    "message": "Copy failed"
+  },
+  "emptyPageTitle": {
+    "message": "No highlights on this page yet"
+  },
+  "emptyPageBody": {
+    "message": "Select some text to start."
+  },
+  "restrictedTitle": {
+    "message": "Can't highlight on this page"
+  },
+  "restrictedBody": {
+    "message": "Browser pages and extension stores don't allow extensions."
+  },
+  "justNow": {
+    "message": "just now"
+  },
+  "libraryTitle": {
+    "message": "All highlights – Highlighter Plus",
+    "description": "Browser tab title of the All highlights page."
+  },
+  "highlightsOne": {
+    "message": "$1 highlight"
+  },
+  "highlightsOther": {
+    "message": "$1 highlights"
+  },
+  "pagesOne": {
+    "message": "$1 page"
+  },
+  "pagesOther": {
+    "message": "$1 pages"
+  },
+  "summary": {
+    "message": "$1 on $2",
+    "description": "$1 is like '12 highlights', $2 is like '3 pages'."
+  },
+  "searchPlaceholder": {
+    "message": "Search highlights and pages"
+  },
+  "filterByColor": {
+    "message": "Filter by color"
+  },
+  "filterAll": {
+    "message": "All"
+  },
+  "copyShownHint": {
+    "message": "Copy the highlights shown as Markdown"
+  },
+  "libraryEmptyTitle": {
+    "message": "No highlights yet"
+  },
+  "libraryEmptyBody": {
+    "message": "Select text on any web page and pick a color. Everything you highlight shows up here."
+  },
+  "noMatchTitle": {
+    "message": "Nothing matches"
+  },
+  "noMatchBody": {
+    "message": "Try another word or color."
+  },
+  "rateExtension": {
+    "message": "Rate Highlighter Plus"
+  },
+  "storedOnDevice": {
+    "message": "Stored only on this device"
+  },
+  "feedbackPageTitle": {
+    "message": "Feedback – Highlighter Plus"
+  },
+  "sendFeedback": {
+    "message": "Send feedback"
+  },
+  "feedbackIntro": {
+    "message": "Found a bug or have an idea? Tell us below."
+  },
+  "ratingQuestion": {
+    "message": "How would you rate Highlighter Plus?"
+  },
+  "rating": {
+    "message": "Rating"
+  },
+  "starsOutOfFive": {
+    "message": "$1 out of 5"
+  },
+  "pickRating": {
+    "message": "Pick a rating."
+  },
+  "feedbackType": {
+    "message": "Type of feedback"
+  },
+  "chooseOne": {
+    "message": "Choose one"
+  },
+  "typeBug": {
+    "message": "Bug report"
+  },
+  "typeFeature": {
+    "message": "Feature idea"
+  },
+  "typeImprovement": {
+    "message": "Improvement"
+  },
+  "typeOther": {
+    "message": "Other"
+  },
+  "chooseType": {
+    "message": "Choose a type."
+  },
+  "yourFeedback": {
+    "message": "Your feedback"
+  },
+  "feedbackPlaceholder": {
+    "message": "What happened, or what would you like to see?"
+  },
+  "writeMessage": {
+    "message": "Write a short message."
+  },
+  "nameLabel": {
+    "message": "Name"
+  },
+  "optional": {
+    "message": "(optional)"
+  },
+  "emailLabel": {
+    "message": "Your email"
+  },
+  "emailOptional": {
+    "message": "(optional, only if you'd like a reply)"
+  },
+  "emailInvalid": {
+    "message": "This doesn't look like an email address."
+  },
+  "feedbackNote": {
+    "message": "Your feedback is sent to the developer by email through $1. See the $2.",
+    "description": "$1 is the link 'FormSubmit', $2 is the link 'privacy policy'."
+  },
+  "privacyPolicy": {
+    "message": "privacy policy"
+  },
+  "sendFailed": {
+    "message": "Couldn't send right now. Check your connection and try again, or $1.",
+    "description": "$1 is the button 'open it in your email app'."
+  },
+  "openInEmailApp": {
+    "message": "open it in your email app"
+  },
+  "sending": {
+    "message": "Sending…"
+  },
+  "thanksTitle": {
+    "message": "Thanks for your feedback"
+  },
+  "thanksBody": {
+    "message": "It's been sent. Thank you for helping improve Highlighter Plus!"
+  },
+  "sendMore": {
+    "message": "Send more feedback"
+  }
+}

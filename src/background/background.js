@@ -1,15 +1,16 @@
 // Highlighter Plus service worker: owns the right-click menu and storage upgrades.
-importScripts('../shared/url.js');
+// Chrome runs this file as a service worker; Firefox loads shared/url.js itself (see scripts/build.mjs)
+if (typeof importScripts === 'function') importScripts('../shared/url.js');
 
 const CONTENT_FILES = ['shared/url.js', 'content/content.js'];
 
 const COLORS = [
-  { id: 'yellow', title: 'Yellow' },
-  { id: 'green', title: 'Green' },
-  { id: 'blue', title: 'Blue' },
-  { id: 'pink', title: 'Pink' },
-  { id: 'purple', title: 'Purple' },
-  { id: 'strike', title: 'Strikethrough' }
+  { id: 'yellow', title: chrome.i18n.getMessage('colorYellow') },
+  { id: 'green', title: chrome.i18n.getMessage('colorGreen') },
+  { id: 'blue', title: chrome.i18n.getMessage('colorBlue') },
+  { id: 'pink', title: chrome.i18n.getMessage('colorPink') },
+  { id: 'purple', title: chrome.i18n.getMessage('colorPurple') },
+  { id: 'strike', title: chrome.i18n.getMessage('colorStrike') }
 ];
 
 const MENU_PREFIX = 'highlight-';
@@ -22,7 +23,7 @@ function createContextMenus() {
   chrome.contextMenus.removeAll(() => {
     chrome.contextMenus.create({
       id: 'highlight-parent',
-      title: 'Highlight',
+      title: chrome.i18n.getMessage('menuHighlight'),
       contexts: ['selection']
     });
 

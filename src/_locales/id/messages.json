@@ -1,0 +1,236 @@
+{
+  "extName": {
+    "message": "Highlighter Plus – Stabilo teks"
+  },
+  "extDescription": {
+    "message": "Tandai teks di halaman web mana pun dengan lima warna atau coretan. Semua tersimpan di perangkat Anda dan muncul lagi saat kembali."
+  },
+  "commandHighlight": {
+    "message": "Tandai teks yang dipilih dengan warna terakhir"
+  },
+  "colorYellow": {
+    "message": "Kuning"
+  },
+  "colorGreen": {
+    "message": "Hijau"
+  },
+  "colorBlue": {
+    "message": "Biru"
+  },
+  "colorPink": {
+    "message": "Merah muda"
+  },
+  "colorPurple": {
+    "message": "Ungu"
+  },
+  "colorStrike": {
+    "message": "Coret"
+  },
+  "menuHighlight": {
+    "message": "Tandai"
+  },
+  "markWith": {
+    "message": "Tandai: $1"
+  },
+  "changeTo": {
+    "message": "Ubah ke: $1"
+  },
+  "highlightOptions": {
+    "message": "Opsi tanda"
+  },
+  "copyText": {
+    "message": "Salin teks"
+  },
+  "deleteHighlight": {
+    "message": "Hapus tanda"
+  },
+  "allHighlights": {
+    "message": "Semua tanda"
+  },
+  "allHighlightsHint": {
+    "message": "Semua tanda di semua halaman"
+  },
+  "highlightsOnThisPage": {
+    "message": "Tanda di halaman ini"
+  },
+  "ratePrompt": {
+    "message": "Suka? Rating dari Anda membantu orang lain menemukannya."
+  },
+  "rateIt": {
+    "message": "Beri rating"
+  },
+  "dontAskAgain": {
+    "message": "Jangan tanya lagi"
+  },
+  "feedback": {
+    "message": "Masukan"
+  },
+  "privacy": {
+    "message": "Privasi"
+  },
+  "copyMarkdown": {
+    "message": "Salin sebagai Markdown"
+  },
+  "copyPageMarkdownHint": {
+    "message": "Salin tanda di halaman ini sebagai Markdown"
+  },
+  "copied": {
+    "message": "Tersalin!"
+  },
+  "copyFailed": {
+    "message": "Gagal menyalin"
+  },
+  "emptyPageTitle": {
+    "message": "Belum ada tanda di halaman ini"
+  },
+  "emptyPageBody": {
+    "message": "Pilih teks untuk mulai."
+  },
+  "restrictedTitle": {
+    "message": "Tidak bisa menandai di halaman ini"
+  },
+  "restrictedBody": {
+    "message": "Halaman browser dan toko ekstensi tidak mengizinkan ekstensi."
+  },
+  "justNow": {
+    "message": "baru saja"
+  },
+  "libraryTitle": {
+    "message": "Semua tanda – Highlighter Plus"
+  },
+  "highlightsOne": {
+    "message": "$1 tanda"
+  },
+  "highlightsOther": {
+    "message": "$1 tanda"
+  },
+  "pagesOne": {
+    "message": "$1 halaman"
+  },
+  "pagesOther": {
+    "message": "$1 halaman"
+  },
+  "summary": {
+    "message": "$1 di $2"
+  },
+  "searchPlaceholder": {
+    "message": "Cari tanda dan halaman"
+  },
+  "filterByColor": {
+    "message": "Filter menurut warna"
+  },
+  "filterAll": {
+    "message": "Semua"
+  },
+  "copyShownHint": {
+    "message": "Salin tanda yang ditampilkan sebagai Markdown"
+  },
+  "libraryEmptyTitle": {
+    "message": "Belum ada tanda"
+  },
+  "libraryEmptyBody": {
+    "message": "Pilih teks di halaman web mana pun lalu pilih warna. Semua yang Anda tandai muncul di sini."
+  },
+  "noMatchTitle": {
+    "message": "Tidak ada yang cocok"
+  },
+  "noMatchBody": {
+    "message": "Coba kata atau warna lain."
+  },
+  "rateExtension": {
+    "message": "Beri rating Highlighter Plus"
+  },
+  "storedOnDevice": {
+    "message": "Hanya tersimpan di perangkat ini"
+  },
+  "feedbackPageTitle": {
+    "message": "Masukan – Highlighter Plus"
+  },
+  "sendFeedback": {
+    "message": "Kirim masukan"
+  },
+  "feedbackIntro": {
+    "message": "Menemukan bug atau punya ide? Ceritakan kepada kami."
+  },
+  "ratingQuestion": {
+    "message": "Berapa nilai Anda untuk Highlighter Plus?"
+  },
+  "rating": {
+    "message": "Nilai"
+  },
+  "starsOutOfFive": {
+    "message": "$1 dari 5"
+  },
+  "pickRating": {
+    "message": "Pilih nilai."
+  },
+  "feedbackType": {
+    "message": "Jenis masukan"
+  },
+  "chooseOne": {
+    "message": "Pilih salah satu"
+  },
+  "typeBug": {
+    "message": "Laporan bug"
+  },
+  "typeFeature": {
+    "message": "Ide fitur"
+  },
+  "typeImprovement": {
+    "message": "Perbaikan"
+  },
+  "typeOther": {
+    "message": "Lainnya"
+  },
+  "chooseType": {
+    "message": "Pilih jenis."
+  },
+  "yourFeedback": {
+    "message": "Masukan Anda"
+  },
+  "feedbackPlaceholder": {
+    "message": "Apa yang terjadi, atau apa yang ingin Anda lihat?"
+  },
+  "writeMessage": {
+    "message": "Tulis pesan singkat."
+  },
+  "nameLabel": {
+    "message": "Nama"
+  },
+  "optional": {
+    "message": "(opsional)"
+  },
+  "emailLabel": {
+    "message": "Email Anda"
+  },
+  "emailOptional": {
+    "message": "(opsional, hanya jika ingin dibalas)"
+  },
+  "emailInvalid": {
+    "message": "Ini tidak tampak seperti alamat email."
+  },
+  "feedbackNote": {
+    "message": "Masukan Anda dikirim ke pengembang lewat email melalui $1. Lihat $2."
+  },
+  "privacyPolicy": {
+    "message": "kebijakan privasi"
+  },
+  "sendFailed": {
+    "message": "Belum bisa mengirim. Periksa koneksi Anda lalu coba lagi, atau $1."
+  },
+  "openInEmailApp": {
+    "message": "buka di aplikasi email Anda"
+  },
+  "sending": {
+    "message": "Mengirim…"
+  },
+  "thanksTitle": {
+    "message": "Terima kasih atas masukan Anda"
+  },
+  "thanksBody": {
+    "message": "Sudah terkirim. Terima kasih telah membantu memperbaiki Highlighter Plus!"
+  },
+  "sendMore": {
+    "message": "Kirim masukan lain"
+  }
+}

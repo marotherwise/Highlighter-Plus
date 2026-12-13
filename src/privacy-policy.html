@@ -104,6 +104,26 @@
     }
 
     a { color: var(--accent); text-underline-offset: 2px; }
+  
+    .legal-nav {
+      max-width: 720px;
+      margin: 20px auto 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .legal-nav a { color: var(--muted); }
+    .legal-nav a[aria-current] { color: var(--text); font-weight: 600; text-decoration: none; }
+    pre {
+      white-space: pre-wrap;
+      font: 13px/1.6 ui-monospace, Consolas, monospace;
+      padding: 16px 20px;
+      background: var(--note);
+      border-radius: 10px;
+    }
   </style>
 </head>
 <body>
@@ -183,5 +203,11 @@
     <h2>Contact</h2>
     <p>Questions about this policy: <a href="mailto:omar.alhami@outlook.com">omar.alhami@outlook.com</a></p>
   </main>
+  <nav class="legal-nav" aria-label="Legal">
+    <a href="https://marotherwise.github.io/Highlighter-Plus/">Highlighter Plus</a>
+    <a href="https://marotherwise.github.io/Highlighter-Plus/privacy-policy.html" aria-current="page">Privacy policy</a>
+    <a href="https://marotherwise.github.io/Highlighter-Plus/terms.html">Terms of use</a>
+    <a href="https://marotherwise.github.io/Highlighter-Plus/licenses.html">Licenses</a>
+  </nav>
 </body>
 </html>

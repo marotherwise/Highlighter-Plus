@@ -1,0 +1,236 @@
+{
+  "extName": {
+    "message": "Highlighter Plus – قلم تمييز النصوص"
+  },
+  "extDescription": {
+    "message": "ميّز النص في أي صفحة ويب بخمسة ألوان أو بالشطب. يبقى كل شيء على جهازك ويعود عندما ترجع إلى الصفحة."
+  },
+  "commandHighlight": {
+    "message": "تمييز النص المحدد بآخر لون مستخدم"
+  },
+  "colorYellow": {
+    "message": "أصفر"
+  },
+  "colorGreen": {
+    "message": "أخضر"
+  },
+  "colorBlue": {
+    "message": "أزرق"
+  },
+  "colorPink": {
+    "message": "وردي"
+  },
+  "colorPurple": {
+    "message": "بنفسجي"
+  },
+  "colorStrike": {
+    "message": "شطب"
+  },
+  "menuHighlight": {
+    "message": "تمييز"
+  },
+  "markWith": {
+    "message": "تمييز: $1"
+  },
+  "changeTo": {
+    "message": "تغيير إلى: $1"
+  },
+  "highlightOptions": {
+    "message": "خيارات التمييز"
+  },
+  "copyText": {
+    "message": "نسخ النص"
+  },
+  "deleteHighlight": {
+    "message": "حذف التمييز"
+  },
+  "allHighlights": {
+    "message": "كل التمييزات"
+  },
+  "allHighlightsHint": {
+    "message": "كل التمييزات في كل الصفحات"
+  },
+  "highlightsOnThisPage": {
+    "message": "التمييزات في هذه الصفحة"
+  },
+  "ratePrompt": {
+    "message": "هل أعجبتك؟ تقييمك يساعد الآخرين على إيجادها."
+  },
+  "rateIt": {
+    "message": "قيّمها"
+  },
+  "dontAskAgain": {
+    "message": "لا تسأل مرة أخرى"
+  },
+  "feedback": {
+    "message": "ملاحظات"
+  },
+  "privacy": {
+    "message": "الخصوصية"
+  },
+  "copyMarkdown": {
+    "message": "نسخ بصيغة Markdown"
+  },
+  "copyPageMarkdownHint": {
+    "message": "نسخ تمييزات هذه الصفحة بصيغة Markdown"
+  },
+  "copied": {
+    "message": "تم النسخ!"
+  },
+  "copyFailed": {
+    "message": "تعذّر النسخ"
+  },
+  "emptyPageTitle": {
+    "message": "لا توجد تمييزات في هذه الصفحة بعد"
+  },
+  "emptyPageBody": {
+    "message": "حدّد نصًا للبدء."
+  },
+  "restrictedTitle": {
+    "message": "لا يمكن التمييز في هذه الصفحة"
+  },
+  "restrictedBody": {
+    "message": "صفحات المتصفح ومتاجر الإضافات لا تسمح بالإضافات."
+  },
+  "justNow": {
+    "message": "الآن"
+  },
+  "libraryTitle": {
+    "message": "كل التمييزات – Highlighter Plus"
+  },
+  "highlightsOne": {
+    "message": "تمييز واحد"
+  },
+  "highlightsOther": {
+    "message": "التمييزات: $1"
+  },
+  "pagesOne": {
+    "message": "صفحة واحدة"
+  },
+  "pagesOther": {
+    "message": "الصفحات: $1"
+  },
+  "summary": {
+    "message": "$1 · $2"
+  },
+  "searchPlaceholder": {
+    "message": "ابحث في التمييزات والصفحات"
+  },
+  "filterByColor": {
+    "message": "التصفية حسب اللون"
+  },
+  "filterAll": {
+    "message": "الكل"
+  },
+  "copyShownHint": {
+    "message": "نسخ التمييزات المعروضة بصيغة Markdown"
+  },
+  "libraryEmptyTitle": {
+    "message": "لا توجد تمييزات بعد"
+  },
+  "libraryEmptyBody": {
+    "message": "حدّد نصًا في أي صفحة ويب واختر لونًا. كل ما تميّزه يظهر هنا."
+  },
+  "noMatchTitle": {
+    "message": "لا توجد نتائج"
+  },
+  "noMatchBody": {
+    "message": "جرّب كلمة أو لونًا آخر."
+  },
+  "rateExtension": {
+    "message": "قيّم Highlighter Plus"
+  },
+  "storedOnDevice": {
+    "message": "محفوظ على هذا الجهاز فقط"
+  },
+  "feedbackPageTitle": {
+    "message": "ملاحظات – Highlighter Plus"
+  },
+  "sendFeedback": {
+    "message": "إرسال ملاحظات"
+  },
+  "feedbackIntro": {
+    "message": "وجدت خطأً أو لديك فكرة؟ أخبرنا بها."
+  },
+  "ratingQuestion": {
+    "message": "كيف تقيّم Highlighter Plus؟"
+  },
+  "rating": {
+    "message": "التقييم"
+  },
+  "starsOutOfFive": {
+    "message": "$1 من 5"
+  },
+  "pickRating": {
+    "message": "اختر تقييمًا."
+  },
+  "feedbackType": {
+    "message": "نوع الملاحظة"
+  },
+  "chooseOne": {
+    "message": "اختر واحدًا"
+  },
+  "typeBug": {
+    "message": "الإبلاغ عن خطأ"
+  },
+  "typeFeature": {
+    "message": "فكرة لميزة"
+  },
+  "typeImprovement": {
+    "message": "تحسين"
+  },
+  "typeOther": {
+    "message": "أخرى"
+  },
+  "chooseType": {
+    "message": "اختر نوعًا."
+  },
+  "yourFeedback": {
+    "message": "ملاحظتك"
+  },
+  "feedbackPlaceholder": {
+    "message": "ماذا حدث، أو ماذا تودّ أن ترى؟"
+  },
+  "writeMessage": {
+    "message": "اكتب رسالة قصيرة."
+  },
+  "nameLabel": {
+    "message": "الاسم"
+  },
+  "optional": {
+    "message": "(اختياري)"
+  },
+  "emailLabel": {
+    "message": "بريدك الإلكتروني"
+  },
+  "emailOptional": {
+    "message": "(اختياري، فقط إن أردت ردًا)"
+  },
+  "emailInvalid": {
+    "message": "لا يبدو هذا عنوان بريد إلكتروني."
+  },
+  "feedbackNote": {
+    "message": "تُرسل ملاحظتك إلى المطوّر بالبريد الإلكتروني عبر $1. راجع $2."
+  },
+  "privacyPolicy": {
+    "message": "سياسة الخصوصية"
+  },
+  "sendFailed": {
+    "message": "تعذّر الإرسال الآن. تحقق من اتصالك وحاول مرة أخرى، أو $1."
+  },
+  "openInEmailApp": {
+    "message": "افتحها في تطبيق البريد"
+  },
+  "sending": {
+    "message": "جارٍ الإرسال…"
+  },
+  "thanksTitle": {
+    "message": "شكرًا على ملاحظتك"
+  },
+  "thanksBody": {
+    "message": "تم الإرسال. شكرًا لمساعدتك في تحسين Highlighter Plus!"
+  },
+  "sendMore": {
+    "message": "إرسال ملاحظات أخرى"
+  }
+}

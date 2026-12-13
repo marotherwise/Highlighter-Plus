@@ -3,6 +3,8 @@
 const TRASH_ICON = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12"/><path d="M9 7V4.5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1V7"/></svg>';
 const EMPTY_ICON = '<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l-6 6v3h9l3-3"/><path d="M22 12l-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>';
 
+translatePage();
+
 const state = { pages: {}, query: '', color: '' };
 
 const pagesEl = document.getElementById('pages');
@@ -58,7 +60,7 @@ function render() {
   const all = Object.values(state.pages).flat();
   const pageCount = Object.keys(state.pages).length;
   summaryEl.textContent = all.length
-    ? `${all.length} ${all.length === 1 ? 'highlight' : 'highlights'} on ${pageCount} ${pageCount === 1 ? 'page' : 'pages'}`
+    ? t('summary', tCount('highlights', all.length), tCount('pages', pageCount))
     : '';
   document.getElementById('tools').classList.toggle('hidden', all.length === 0);
 
@@ -67,8 +69,8 @@ function render() {
     pagesEl.innerHTML = `
       <div class="empty">
         ${EMPTY_ICON}
-        <p>No highlights yet</p>
-        <p>Select text on any web page and pick a color. Everything you highlight shows up here.</p>
+        <p>${escapeHtml(t('libraryEmptyTitle'))}</p>
+        <p>${escapeHtml(t('libraryEmptyBody'))}</p>
       </div>`;
     return;
   }
@@ -76,7 +78,7 @@ function render() {
   const pages = visiblePages();
   copyButton.disabled = pages.length === 0;
   if (!pages.length) {
-    pagesEl.innerHTML = `<div class="empty"><p>Nothing matches</p><p>Try another word or color.</p></div>`;
+    pagesEl.innerHTML = `<div class="empty"><p>${escapeHtml(t('noMatchTitle'))}</p><p>${escapeHtml(t('noMatchBody'))}</p></div>`;
     return;
   }
 
@@ -93,7 +95,7 @@ function renderPage({ url, title, shown }) {
   section.innerHTML = `
     <div class="page-head">
       <div style="flex:1;min-width:0">${titleTag}<span class="page-url">${markMatches(shortUrl(url), state.query)}</span></div>
-      <span class="page-meta">${shown.length} ${shown.length === 1 ? 'highlight' : 'highlights'}</span>
+      <span class="page-meta">${escapeHtml(tCount('highlights', shown.length))}</span>
     </div>
     <div class="list" role="list"></div>`;
   const list = section.querySelector('.list');
@@ -111,7 +113,7 @@ function renderItem(url, highlight) {
       <p class="item-text">${markMatches(highlight.text, state.query)}</p>
       <time class="item-meta" title="${escapeHtml(new Date(Number(highlight.timestamp)).toLocaleString())}">${formatWhen(highlight.timestamp)}</time>
     </div>
-    <button type="button" class="delete-btn" title="Delete highlight" aria-label="Delete highlight">${TRASH_ICON}</button>`;
+    <button type="button" class="delete-btn" title="${escapeHtml(t('deleteHighlight'))}" aria-label="${escapeHtml(t('deleteHighlight'))}">${TRASH_ICON}</button>`;
   item.querySelector('.delete-btn').addEventListener('click', () => deleteHighlight(url, highlight.timestamp));
   return item;
 }
@@ -137,12 +139,12 @@ copyButton.addEventListener('click', async () => {
     .join('\n');
   try {
     await navigator.clipboard.writeText(markdown);
-    label.textContent = 'Copied!';
+    label.textContent = t('copied');
   } catch (error) {
     console.error('Error copying Markdown:', error);
-    label.textContent = 'Copy failed';
+    label.textContent = t('copyFailed');
   }
-  setTimeout(() => { label.textContent = 'Copy as Markdown'; }, 1500);
+  setTimeout(() => { label.textContent = t('copyMarkdown'); }, 1500);
 });
 
 searchEl.addEventListener('input', () => {

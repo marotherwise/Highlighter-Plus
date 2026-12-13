@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
-  <title>All highlights – Highlighter Plus</title>
+  <title data-i18n="libraryTitle">All highlights – Highlighter Plus</title>
   <link rel="icon" href="../icons/icon48.png">
   <style>
     @font-face { font-family: 'Noto Sans'; src: url('../fonts/NotoSans-Regular.woff2') format('woff2'); font-weight: 400; }
@@ -62,7 +62,7 @@
     .top { display: flex; align-items: center; gap: 10px; }
     .top img { width: 28px; height: 28px; }
     h1 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
-    .summary { margin: 6px 0 0 38px; color: var(--muted); font-size: 13px; }
+    .summary { margin: 6px 0 0; margin-inline-start: 38px; color: var(--muted); font-size: 13px; }
 
     /* Tools: search, colors, copy */
     .tools {
@@ -74,7 +74,8 @@
     }
 
     .search {
-      flex: 1 1 260px;
+      flex: 1 1 180px;
+      min-width: 0;
       display: flex; align-items: center; gap: 8px;
       height: 38px; padding: 0 12px;
       background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
@@ -82,7 +83,7 @@
     }
     .search:focus-within { border-color: var(--accent); }
     .search input {
-      all: unset; flex: 1; min-width: 0;
+      all: unset; flex: 1; min-width: 0; width: 100%;
       color: var(--text); font-size: 14px;
     }
     .search input::placeholder { color: var(--muted); }
@@ -152,7 +153,7 @@
     .delete-btn {
       all: unset; flex-shrink: 0; align-self: flex-start;
       display: grid; place-items: center;
-      width: 28px; height: 28px; margin: -4px -4px 0 0; border-radius: 7px;
+      width: 28px; height: 28px; margin-top: -4px; margin-inline-end: -4px; border-radius: 7px;
       color: var(--muted); cursor: pointer; opacity: 0;
     }
     .item:hover .delete-btn, .delete-btn:focus-visible { opacity: 1; }
@@ -169,7 +170,7 @@
     .foot { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13px; }
     .foot a { color: var(--muted); text-decoration: none; }
     .foot a:hover { color: var(--text); text-decoration: underline; }
-    .foot .note { margin-left: auto; color: var(--muted); }
+    .foot .note { margin-inline-start: auto; color: var(--muted); }
 
     .hidden { display: none !important; }
   </style>
@@ -178,40 +179,41 @@
   <div class="wrap">
     <div class="top">
       <img src="../icons/icon128.png" alt="">
-      <h1>All highlights</h1>
+      <h1 data-i18n="allHighlights">All highlights</h1>
     </div>
     <p class="summary" id="summary"></p>
 
     <div class="tools" id="tools">
       <label class="search">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <input type="search" id="search" placeholder="Search highlights and pages" aria-label="Search highlights and pages" autocomplete="off">
+        <input type="search" id="search" placeholder="Search highlights and pages" data-i18n-attr="placeholder:searchPlaceholder aria-label:searchPlaceholder" autocomplete="off">
       </label>
-      <div class="colors" role="group" aria-label="Filter by color">
-        <button type="button" class="chip" data-color="" aria-pressed="true">All</button>
-        <button type="button" class="chip dot" data-color="yellow" style="--c: var(--yellow)" title="Yellow" aria-label="Yellow" aria-pressed="false"></button>
-        <button type="button" class="chip dot" data-color="green" style="--c: var(--green)" title="Green" aria-label="Green" aria-pressed="false"></button>
-        <button type="button" class="chip dot" data-color="blue" style="--c: var(--blue)" title="Blue" aria-label="Blue" aria-pressed="false"></button>
-        <button type="button" class="chip dot" data-color="pink" style="--c: var(--pink)" title="Pink" aria-label="Pink" aria-pressed="false"></button>
-        <button type="button" class="chip dot" data-color="purple" style="--c: var(--purple)" title="Purple" aria-label="Purple" aria-pressed="false"></button>
-        <button type="button" class="chip strike-chip" data-color="strike" title="Strikethrough" aria-label="Strikethrough" aria-pressed="false">S</button>
+      <div class="colors" role="group" data-i18n-attr="aria-label:filterByColor">
+        <button type="button" class="chip" data-color="" aria-pressed="true" data-i18n="filterAll">All</button>
+        <button type="button" class="chip dot" data-color="yellow" style="--c: var(--yellow)" data-i18n-attr="title:colorYellow aria-label:colorYellow" aria-pressed="false"></button>
+        <button type="button" class="chip dot" data-color="green" style="--c: var(--green)" data-i18n-attr="title:colorGreen aria-label:colorGreen" aria-pressed="false"></button>
+        <button type="button" class="chip dot" data-color="blue" style="--c: var(--blue)" data-i18n-attr="title:colorBlue aria-label:colorBlue" aria-pressed="false"></button>
+        <button type="button" class="chip dot" data-color="pink" style="--c: var(--pink)" data-i18n-attr="title:colorPink aria-label:colorPink" aria-pressed="false"></button>
+        <button type="button" class="chip dot" data-color="purple" style="--c: var(--purple)" data-i18n-attr="title:colorPurple aria-label:colorPurple" aria-pressed="false"></button>
+        <button type="button" class="chip strike-chip" data-color="strike" data-i18n-attr="title:colorStrike aria-label:colorStrike" aria-pressed="false">S</button>
       </div>
-      <button type="button" class="copy-btn" id="copyAll" title="Copy the highlights shown as Markdown">
+      <button type="button" class="copy-btn" id="copyAll" data-i18n-attr="title:copyShownHint">
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
-        <span>Copy as Markdown</span>
+        <span data-i18n="copyMarkdown">Copy as Markdown</span>
       </button>
     </div>
 
     <main id="pages" aria-live="polite"></main>
 
     <footer class="foot">
-      <a id="rateLink" href="#" target="_blank" rel="noopener">Rate Highlighter Plus</a>
-      <a href="../feedback.html" target="_blank">Feedback</a>
-      <a href="../privacy-policy.html" target="_blank">Privacy</a>
-      <span class="note">Stored only on this device</span>
+      <a id="rateLink" href="#" target="_blank" rel="noopener" data-i18n="rateExtension">Rate Highlighter Plus</a>
+      <a href="../feedback.html" target="_blank" data-i18n="feedback">Feedback</a>
+      <a href="../privacy-policy.html" target="_blank" data-i18n="privacy">Privacy</a>
+      <span class="note" data-i18n="storedOnDevice">Stored only on this device</span>
     </footer>
   </div>
 
+  <script src="../shared/i18n.js"></script>
   <script src="../shared/highlights.js"></script>
   <script src="library.js"></script>
 </body>
