@@ -8,6 +8,12 @@ Highlight text on any web page, and find it again when you come back.
 
 I made this because I wanted a highlighter that does one thing well. You select text and pick a color. When you come back to the page, your highlights are still there. There's no account and no sync, and nothing leaves your browser.
 
+## See it in action
+
+Highlight a line, refresh the page, and find it again in **All highlights**.
+
+https://github.com/user-attachments/assets/45f398a9-5f56-4741-a1ad-c5e96a11704e
+
 ## What it does
 
 | | |
