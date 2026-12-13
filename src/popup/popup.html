@@ -86,6 +86,13 @@
 
     .header img { width: 20px; height: 20px; }
 
+    .header h1,
+    .count,
+    .all-link {
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
     .header h1 {
       margin: 0;
       font-size: 14px;
@@ -98,6 +105,58 @@
       color: var(--muted);
       font-size: 12px;
     }
+
+    .all-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      margin-left: 6px;
+      padding: 4px 8px;
+      border-radius: 7px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .all-link:hover { background: var(--hover); }
+    .all-link:focus-visible { outline: 2px solid var(--accent); }
+
+    /* Rate prompt, above the footer */
+    .rate {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px 8px 16px;
+      background: color-mix(in srgb, var(--accent) 9%, var(--surface));
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+    }
+
+    .rate span { flex: 1; color: var(--text); }
+
+    .rate-link {
+      flex-shrink: 0;
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .rate-link:hover { text-decoration: underline; }
+
+    .rate-close {
+      all: unset;
+      display: grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .rate-close:hover { background: var(--hover); color: var(--text); }
+    .rate-close:focus-visible { outline: 2px solid var(--accent); }
 
     /* List */
     .content {
@@ -287,6 +346,10 @@
     <img src="../icons/icon48.png" alt="">
     <h1>Highlighter Plus</h1>
     <span class="count" id="highlightCount"></span>
+    <a href="../library/library.html" target="_blank" class="all-link" title="Every highlight on every page">
+      All highlights
+      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+    </a>
   </header>
 
   <main class="content">
@@ -295,6 +358,14 @@
     </div>
     <div class="highlight-list" id="highlightList" role="list" aria-label="Highlights on this page" tabindex="0"></div>
   </main>
+
+  <div class="rate hidden" id="ratePrompt">
+    <span>Enjoying it? A rating helps other people find it.</span>
+    <a id="rateLink" href="#" target="_blank" rel="noopener" class="rate-link">Rate it</a>
+    <button type="button" id="rateClose" class="rate-close" title="Don't ask again" aria-label="Don't ask again">
+      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
 
   <footer class="footer">
     <a href="../feedback.html" target="_blank" class="footer-link">Feedback</a>
@@ -306,6 +377,7 @@
   </footer>
 
   <script src="../shared/url.js"></script>
+  <script src="../shared/highlights.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>

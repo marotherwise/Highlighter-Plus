@@ -93,6 +93,7 @@
     select: ['Highlight anything you read.', 'Select text, then pick one of five colors, or strike it through.'],
     menu: ['Change your mind any time.', 'Right-click a highlight to change its color, copy it or delete it.'],
     popup: ['Every highlight on the page, in one list.', 'Click the toolbar icon to see them, delete them, or copy them all as Markdown.'],
+    library: ['All your highlights, in one place.', 'Search every page you have highlighted, filter by color, and copy it all as Markdown.'],
     context: ['Right-click, or use the keyboard.', 'Highlight from the right-click menu, or press <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>H</kbd> to use your last color.']
   };
   document.getElementById('title').textContent = COPY[scene][0];
@@ -102,30 +103,40 @@
   const frame = document.getElementById('page');
 
   frame.addEventListener('load', async () => {
-    await frame.contentWindow.__demo(scene);
+    if (!frame.contentWindow.__demo) return; // the library page loading into the same frame
+    await frame.contentWindow.__demo(scene === 'library' ? 'plain' : scene);
     await sleep(200);
     if (scene === 'popup') await openPopup();
     if (scene === 'context') drawContextMenu();
+    if (scene === 'library') await openLibrary();
     document.title = 'ready';
   });
 
-  // The real popup page, with a chrome.* stub that reads the article's storage
-  async function openPopup() {
-    document.getElementById('ext').classList.add('on');
+  // chrome.* stub for extension pages, reading and writing the article's storage
+  function extensionChrome() {
     const page = frame.contentWindow;
-    window.__popupChrome = {
+    return {
       runtime: { getManifest: () => ({ version: '1.1.0' }), getURL: p => p },
       tabs: {
         query: async () => [{ id: 1, url: page.location.href, title: page.document.title }],
         sendMessage: (id, msg) => new Promise(res => window.__hpListener(msg, {}, res))
       },
       scripting: { executeScript: async () => [] },
-      storage: { local: {
-        get: async k => { const keys = typeof k === 'string' ? [k] : k; const r = {};
-          for (const key of keys) if (key in window.__hpStore) r[key] = JSON.parse(JSON.stringify(window.__hpStore[key])); return r; },
-        set: async o => { Object.assign(window.__hpStore, o); }
-      } }
+      storage: {
+        local: {
+          get: async k => { const keys = typeof k === 'string' ? [k] : k; const r = {};
+            for (const key of keys) if (key in window.__hpStore) r[key] = JSON.parse(JSON.stringify(window.__hpStore[key])); return r; },
+          set: async o => { Object.assign(window.__hpStore, o); }
+        },
+        onChanged: { addListener: () => {} }
+      }
     };
+  }
+
+  // The real popup page
+  async function openPopup() {
+    document.getElementById('ext').classList.add('on');
+    window.__popupChrome = extensionChrome();
     let html = await (await fetch('/src/popup/popup.html')).text();
     html = html.replace('<head>', '<head><base href="/src/popup/"><script>window.chrome = parent.__popupChrome;<\/script>');
     const pop = document.createElement('iframe');
@@ -135,6 +146,35 @@
     await new Promise(r => pop.addEventListener('load', r));
     await sleep(600);
     pop.style.height = pop.contentDocument.documentElement.scrollHeight + 'px';
+  }
+
+  // The real All highlights page, with a few more pages saved earlier
+  async function openLibrary() {
+    const day = 86400000, now = Date.now();
+    const h = (text, color, ago, position, title) => ({ text, color, title, position, timestamp: String(now - ago), prefix: '', suffix: '', date: '' });
+    // Show the article under its public address, with three of its highlights, so the other pages fit
+    const store = window.__hpStore.pageHighlights;
+    const [articleKey] = Object.keys(store);
+    const article = store[articleKey].filter(x => ['yellow', 'green', 'strike'].includes(x.color));
+    delete store[articleKey];
+    store['https://example.com/essays/reading-with-a-pencil'] = article;
+    Object.assign(store, {
+      'https://example.org/notes/sourdough-starter': [
+        h('Feed the starter at the same time every day; the schedule matters more than the flour.', 'green', 2 * day, 0.3, 'Keeping a sourdough starter alive'),
+        h('A starter that smells like nail polish is hungry, not ruined.', 'yellow', 2 * day + 60000, 0.6, 'Keeping a sourdough starter alive')
+      ],
+      'https://example.net/learn/css-grid': [
+        h('Use minmax(0, 1fr) when a grid column must be allowed to shrink below its content.', 'blue', 5 * day, 0.4, 'A practical guide to CSS grid'),
+        h('grid-template-areas reads like a picture of the layout.', 'pink', 5 * day + 60000, 0.7, 'A practical guide to CSS grid')
+      ]
+    });
+    window.__popupChrome = extensionChrome();
+    let html = await (await fetch('/src/library/library.html')).text();
+    html = html.replace('<head>', '<head><base href="/src/library/"><script>window.chrome = parent.__popupChrome;<\/script>');
+    document.querySelector('.url').innerHTML = '<b style="font-weight:500;margin-right:10px">Highlighter Plus</b><span>chrome-extension://…/library/library.html</span>';
+    frame.srcdoc = html;
+    await new Promise(r => frame.addEventListener('load', r, { once: true }));
+    await sleep(500);
   }
 
   function drawContextMenu() {

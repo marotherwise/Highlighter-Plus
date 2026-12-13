@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>All highlights – Highlighter Plus</title>
+  <link rel="icon" href="../icons/icon48.png">
+  <style>
+    @font-face { font-family: 'Noto Sans'; src: url('../fonts/NotoSans-Regular.woff2') format('woff2'); font-weight: 400; }
+    @font-face { font-family: 'Noto Sans'; src: url('../fonts/NotoSans-Medium.woff2') format('woff2'); font-weight: 500; }
+    @font-face { font-family: 'Noto Sans'; src: url('../fonts/NotoSans-Bold.woff2') format('woff2'); font-weight: 700; }
+
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --text: #18181b;
+      --muted: #71717a;
+      --line: #e4e4e7;
+      --hover: #f4f4f5;
+      --accent: #6d5ae6;
+      --button: #6d5ae6;
+      --button-hover: #5b48d6;
+      --danger: #dc2626;
+
+      --yellow: #fcd34d;
+      --green: #6ee7a0;
+      --blue: #7cc4fa;
+      --pink: #f9a8d4;
+      --purple: #c4b5fd;
+      --strike: #dc2626;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #18181b;
+        --surface: #232326;
+        --text: #f4f4f5;
+        --muted: #a1a1aa;
+        --line: #33333a;
+        --hover: #2c2c31;
+        --accent: #8b7cf6;
+        --button: #6d5ae6;
+        --button-hover: #7a68ee;
+        --danger: #f87171;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 14px/1.5 'Noto Sans', system-ui, -apple-system, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap { max-width: 760px; margin: 0 auto; padding: 40px 24px 64px; }
+
+    /* Header */
+    .top { display: flex; align-items: center; gap: 10px; }
+    .top img { width: 28px; height: 28px; }
+    h1 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+    .summary { margin: 6px 0 0 38px; color: var(--muted); font-size: 13px; }
+
+    /* Tools: search, colors, copy */
+    .tools {
+      position: sticky; top: 0; z-index: 1;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+      margin: 24px -24px 8px; padding: 12px 24px;
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(6px);
+    }
+
+    .search {
+      flex: 1 1 260px;
+      display: flex; align-items: center; gap: 8px;
+      height: 38px; padding: 0 12px;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+      color: var(--muted);
+    }
+    .search:focus-within { border-color: var(--accent); }
+    .search input {
+      all: unset; flex: 1; min-width: 0;
+      color: var(--text); font-size: 14px;
+    }
+    .search input::placeholder { color: var(--muted); }
+
+    .colors { display: flex; gap: 4px; padding: 3px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; }
+    .chip {
+      all: unset; box-sizing: border-box;
+      display: grid; place-items: center;
+      height: 30px; min-width: 30px; padding: 0 10px;
+      border-radius: 999px; cursor: pointer;
+      color: var(--muted); font-size: 12px; font-weight: 500;
+    }
+    .chip:hover { background: var(--hover); color: var(--text); }
+    .chip:focus-visible { outline: 2px solid var(--accent); }
+    .chip[aria-pressed="true"] { background: var(--hover); color: var(--text); box-shadow: inset 0 0 0 1.5px var(--text); }
+    .chip.dot { padding: 0; width: 30px; }
+    .chip.dot::before {
+      content: ''; width: 16px; height: 16px; border-radius: 50%;
+      background: var(--c); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+    }
+    .chip.strike-chip { padding: 0; width: 30px; color: var(--strike); font: 700 15px/1 Georgia, serif; text-decoration: line-through; }
+
+    .copy-btn {
+      all: unset;
+      display: inline-flex; align-items: center; gap: 6px;
+      height: 38px; padding: 0 14px; border-radius: 10px;
+      background: var(--button); color: #fff;
+      font-size: 13px; font-weight: 500; cursor: pointer;
+    }
+    .copy-btn:hover:not(:disabled) { background: var(--button-hover); }
+    .copy-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .copy-btn:disabled { opacity: 0.4; cursor: default; }
+
+    /* Pages */
+    .page { margin-top: 18px; }
+    .page-head { display: flex; align-items: baseline; gap: 12px; padding: 0 2px 8px; }
+    .page-title {
+      flex: 1; min-width: 0;
+      color: var(--text); font-weight: 700; font-size: 15px; text-decoration: none;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    a.page-title:hover { text-decoration: underline; }
+    .page-meta { flex-shrink: 0; color: var(--muted); font-size: 12px; }
+    .page-url { display: block; margin-top: 1px; color: var(--muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .list { display: flex; flex-direction: column; gap: 6px; }
+
+    .item {
+      display: flex; gap: 12px;
+      padding: 12px 12px 10px 14px;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    }
+    .item::before { content: ''; flex: 0 0 3px; border-radius: 3px; background: var(--mark); }
+    .item[data-color="yellow"] { --mark: var(--yellow); }
+    .item[data-color="green"] { --mark: var(--green); }
+    .item[data-color="blue"] { --mark: var(--blue); }
+    .item[data-color="pink"] { --mark: var(--pink); }
+    .item[data-color="purple"] { --mark: var(--purple); }
+    .item[data-color="strike"] { --mark: var(--strike); }
+
+    .item-body { flex: 1; min-width: 0; }
+    .item-text { margin: 0; font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; unicode-bidi: plaintext; white-space: pre-line; }
+    .item[data-color="strike"] .item-text { text-decoration: line-through; text-decoration-color: var(--strike); text-decoration-thickness: 2px; }
+    .item-text mark { background: color-mix(in srgb, var(--accent) 22%, transparent); color: inherit; border-radius: 2px; }
+    .item-meta { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; }
+
+    .delete-btn {
+      all: unset; flex-shrink: 0; align-self: flex-start;
+      display: grid; place-items: center;
+      width: 28px; height: 28px; margin: -4px -4px 0 0; border-radius: 7px;
+      color: var(--muted); cursor: pointer; opacity: 0;
+    }
+    .item:hover .delete-btn, .delete-btn:focus-visible { opacity: 1; }
+    .delete-btn:hover { background: var(--hover); color: var(--danger); }
+    .delete-btn:focus-visible { outline: 2px solid var(--accent); }
+
+    /* Empty */
+    .empty { margin: 72px auto 0; max-width: 360px; text-align: center; color: var(--muted); }
+    .empty svg { color: var(--line); margin-bottom: 10px; }
+    .empty p { margin: 0; }
+    .empty p:first-of-type { color: var(--text); font-weight: 500; margin-bottom: 4px; }
+
+    /* Footer */
+    .foot { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13px; }
+    .foot a { color: var(--muted); text-decoration: none; }
+    .foot a:hover { color: var(--text); text-decoration: underline; }
+    .foot .note { margin-left: auto; color: var(--muted); }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <img src="../icons/icon128.png" alt="">
+      <h1>All highlights</h1>
+    </div>
+    <p class="summary" id="summary"></p>
+
+    <div class="tools" id="tools">
+      <label class="search">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input type="search" id="search" placeholder="Search highlights and pages" aria-label="Search highlights and pages" autocomplete="off">
+      </label>
+      <div class="colors" role="group" aria-label="Filter by color">
+        <button type="button" class="chip" data-color="" aria-pressed="true">All</button>
+        <button type="button" class="chip dot" data-color="yellow" style="--c: var(--yellow)" title="Yellow" aria-label="Yellow" aria-pressed="false"></button>
+        <button type="button" class="chip dot" data-color="green" style="--c: var(--green)" title="Green" aria-label="Green" aria-pressed="false"></button>
+        <button type="button" class="chip dot" data-color="blue" style="--c: var(--blue)" title="Blue" aria-label="Blue" aria-pressed="false"></button>
+        <button type="button" class="chip dot" data-color="pink" style="--c: var(--pink)" title="Pink" aria-label="Pink" aria-pressed="false"></button>
+        <button type="button" class="chip dot" data-color="purple" style="--c: var(--purple)" title="Purple" aria-label="Purple" aria-pressed="false"></button>
+        <button type="button" class="chip strike-chip" data-color="strike" title="Strikethrough" aria-label="Strikethrough" aria-pressed="false">S</button>
+      </div>
+      <button type="button" class="copy-btn" id="copyAll" title="Copy the highlights shown as Markdown">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>
+        <span>Copy as Markdown</span>
+      </button>
+    </div>
+
+    <main id="pages" aria-live="polite"></main>
+
+    <footer class="foot">
+      <a id="rateLink" href="#" target="_blank" rel="noopener">Rate Highlighter Plus</a>
+      <a href="../feedback.html" target="_blank">Feedback</a>
+      <a href="../privacy-policy.html" target="_blank">Privacy</a>
+      <span class="note">Stored only on this device</span>
+    </footer>
+  </div>
+
+  <script src="../shared/highlights.js"></script>
+  <script src="library.js"></script>
+</body>
+</html>

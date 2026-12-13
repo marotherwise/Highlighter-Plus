@@ -197,6 +197,7 @@ function saveHighlight(highlight) {
     prefix: highlight.prefix,
     suffix: highlight.suffix,
     position: highlight.position,
+    title: document.title.trim().slice(0, 300),
     date: new Date().toISOString()
   };
 
@@ -422,6 +423,20 @@ function removeHighlightFromStorage(timestamp) {
   deletedHighlights.add(timestamp);
   updatePageHighlights(list => list.filter(h => h.timestamp !== timestamp), 'removing highlight');
 }
+
+// Highlights deleted somewhere else, such as the All highlights page, leave this page too
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area !== 'local' || !changes.pageHighlights) return;
+  const key = pageKey();
+  const before = changes.pageHighlights.oldValue?.[key] || [];
+  const after = new Set((changes.pageHighlights.newValue?.[key] || []).map(h => h.timestamp));
+  for (const h of before) {
+    if (!after.has(h.timestamp) && !pendingSaves.has(h.timestamp)) {
+      deletedHighlights.add(h.timestamp);
+      unwrapHighlight(h.timestamp);
+    }
+  }
+});
 
 // Add message listener at the top level of content.js
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {

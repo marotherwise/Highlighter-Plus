@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Highlighter Plus",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Highlight text on any web page in five colors or strikethrough. Highlights stay on your device and return when you come back.",
   "minimum_chrome_version": "102",
   "homepage_url": "https://github.com/marotherwise/Highlighter-Plus",

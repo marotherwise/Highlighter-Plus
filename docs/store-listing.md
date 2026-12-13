@@ -1,11 +1,11 @@
-# Chrome Web Store submission sheet: Highlighter Plus v1.1.0
+# Chrome Web Store submission sheet: Highlighter Plus v1.2.0
 
 Copy each field into the Developer Dashboard as written. Every claim here matches `src/manifest.json` and `privacy-policy.html`. If you change one, change the others.
 
 ## Package
 
 - Zip the **contents** of `src/` (so `manifest.json` is at the zip root). Do not zip the `src` folder itself, and do not include `docs/`, `.git`, or the `key` / `update_url` fields.
-- Before uploading, load `src/` unpacked in Chrome and test: highlight, recolor, strikethrough, delete, right-click menu, Alt+Shift+H, popup list, Copy as Markdown, feedback send.
+- Before uploading, load `src/` unpacked in Chrome and test: highlight, recolor, strikethrough, delete, right-click menu, Alt+Shift+H, popup list, Copy as Markdown, All highlights page (search, color filter, delete, copy), Rate it note after 10 highlights, feedback send.
 
 ## Store listing tab
 
@@ -33,6 +33,7 @@ FEATURES
 • Keyboard shortcut: Alt+Shift+H highlights the selection in your last color
 • The toolbar icon shows every highlight on the current page
 • Copy all highlights on a page as Markdown, with the page title and link
+• All highlights: every highlight from every page in one place, with search and a color filter
 • Light and dark mode
 
 PRIVACY
@@ -50,7 +51,7 @@ Some pages don't allow extensions, such as the Chrome Web Store and chrome:// pa
 
 **Images (ready in `store/`):**
 - Store icon 128×128: `src/icons/icon128.png`
-- Screenshots, 1280×800, upload in this order: `screenshot-1-highlight.png`, `screenshot-2-edit.png`, `screenshot-3-popup.png`, `screenshot-4-menu.png`
+- Screenshots, 1280×800, upload in this order: `screenshot-1-highlight.png`, `screenshot-2-edit.png`, `screenshot-3-popup.png`, `screenshot-5-library.png`, `screenshot-4-menu.png`
 - Small promo tile 440×280: `promo-small-440x280.png`
 - Marquee 1400×560 (optional): `promo-marquee-1400x560.png`
 - All screenshots run the real content script and popup. Only the browser frame and the browser's own right-click menu are drawn. To re-render after a UI change, serve the repo root on port 8770 and load the pages in `store/scenes/`.
@@ -66,7 +67,7 @@ Highlight text on web pages and keep those highlights on the user's device so th
 
 **Permission justifications:**
 
-- **storage:** Saves the user's highlights (text, color, short surrounding text used to find them again, and date) and the last color used, in local extension storage on the device.
+- **storage:** Saves the user's highlights (text, color, page title, short surrounding text used to find them again, and date), the last color used, and whether the rating prompt was answered, in local extension storage on the device.
 - **activeTab:** When the user opens the popup, reads the current tab's URL and title to list that page's highlights and to include the title in the Copy as Markdown export.
 - **scripting:** Injects the extension's own bundled content script into a tab that was already open before install or update, so highlighting works there without a reload. No remote code.
 - **contextMenus:** Adds a "Highlight" item (five colors and strikethrough) to the right-click menu for selected text.
@@ -104,7 +105,7 @@ Note on website content and web history: highlights are keyed by page address an
 ## Before you press Submit
 
 - [ ] FormSubmit activated (send one test from the feedback page, click the link in the email to omar.alhami@outlook.com)
-- [ ] Updated `docs/` pushed so the live privacy policy is v1.1.0
+- [ ] Updated `docs/` pushed so the live privacy policy is v1.2.0
 - [ ] Tested unpacked in Chrome 102 or newer
 - [ ] Screenshots and promo tile uploaded
 - [ ] Every field above pasted; permission justifications filled for all four permissions and the host access

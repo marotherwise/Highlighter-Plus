@@ -52,8 +52,17 @@
       get(keys) { if (typeof keys === 'string') keys = [keys];
         const r = {}; for (const k of keys) if (k in T.__hpStore) r[k] = JSON.parse(JSON.stringify(T.__hpStore[k]));
         return Promise.resolve(r); },
-      set(obj) { Object.assign(T.__hpStore, JSON.parse(JSON.stringify(obj))); return Promise.resolve(); }
-    } }
+      set(obj) {
+        const changes = {};
+        for (const [k, v] of Object.entries(JSON.parse(JSON.stringify(obj)))) {
+          changes[k] = { oldValue: T.__hpStore[k], newValue: v };
+          T.__hpStore[k] = v;
+        }
+        (T.__hpChanged || []).forEach(fn => fn(changes, 'local'));
+        return Promise.resolve();
+      }
+    },
+    onChanged: { addListener: fn => { (T.__hpChanged = T.__hpChanged || []).push(fn); } } }
   };
 </script>
 <script src="/src/shared/url.js"></script>

@@ -17,6 +17,10 @@ I made this because I wanted a highlighter that does one thing well. You select 
 | ![The popup lists every highlight on the page](store/screenshot-3-popup.png) | ![The right-click menu has a Highlight submenu](store/screenshot-4-menu.png) |
 | **Click the toolbar icon** to see every highlight on the page, and copy them all as Markdown. | **Right-click selected text**, or press `Alt+Shift+H` to use your last color. |
 
+![The All highlights page lists every highlight from every page, with search and a color filter](store/screenshot-5-library.png)
+
+**All highlights** (the link at the top of the popup) shows everything you've highlighted on every page. You can search it, filter by color, delete from it, and copy the lot as Markdown.
+
 Highlights come back in the right place even when you open the page from a link with tracking parameters or a `#section` on the end.
 
 ## Shortcuts
@@ -61,6 +65,12 @@ The store images in [`store/`](store) are rendered from the real extension code.
 - Or email me at omar.alhami@outlook.com
 
 ## Changelog
+
+**1.2.0**
+- New All highlights page: every highlight from every page, with search, a color filter and Markdown export
+- Deleting a highlight anywhere removes it from any open tab of that page too
+- Highlights now remember the page title
+- A small "Rate it" note in the popup after your tenth highlight. Close it once and it's gone for good
 
 **1.1.0**
 - New look for the toolbar and popup, with dark mode

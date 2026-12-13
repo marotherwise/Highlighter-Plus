@@ -70,14 +70,6 @@ async function loadHighlights() {
   }
 }
 
-// Highlights in the order they appear on the page; older ones saved without a position go last
-function sortByPagePosition(highlights) {
-  return [...highlights].sort((a, b) => {
-    const pa = typeof a.position === 'number' ? a.position : Infinity;
-    const pb = typeof b.position === 'number' ? b.position : Infinity;
-    return (pa === pb ? 0 : pa - pb) || Number(a.timestamp) - Number(b.timestamp);
-  });
-}
 
 function renderHighlights(tab, url, highlights) {
   const highlightList = document.getElementById('highlightList');
@@ -96,19 +88,9 @@ function renderHighlights(tab, url, highlights) {
 }
 
 function setCount(n) {
-  document.getElementById('highlightCount').textContent = n ? `${n} on this page` : '';
+  document.getElementById('highlightCount').textContent = n ? `${n} here` : '';
 }
 
-// "just now", "5 min ago", "3 hr ago", then a short date
-function formatWhen(timestamp) {
-  const ms = Date.now() - Number(timestamp);
-  const min = Math.round(ms / 60000);
-  if (min < 1) return 'just now';
-  if (min < 60) return `${min} min ago`;
-  const hr = Math.round(min / 60);
-  if (hr < 24) return `${hr} hr ago`;
-  return new Date(Number(timestamp)).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
-}
 
 const TRASH_ICON = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12"/><path d="M9 7V4.5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1V7"/></svg>';
 
@@ -162,14 +144,6 @@ function showEmptyState() {
     </div>`;
 }
 
-function escapeHtml(unsafe) {
-  return String(unsafe)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#039;');
-}
 
 function showRestrictedPageMessage() {
   setCount(0);
@@ -181,16 +155,6 @@ function showRestrictedPageMessage() {
     </div>`;
 }
 
-// Turn a page's highlights into Markdown: the page title and link, then each highlight
-// as a quote, in the order they appear on the page.
-function highlightsToMarkdown(title, url, highlights) {
-  const quotes = sortByPagePosition(highlights).map(h =>
-    h.text.trim().split(/\n+/)
-      .map(line => (h.color === 'strike' ? `> ~~${line.trim()}~~` : `> ${line.trim()}`))
-      .join('\n>\n')
-  );
-  return `# ${title || url}\n\n${url}\n\n${quotes.join('\n\n')}\n`;
-}
 
 function setupMarkdownExport(tab, highlights) {
   const button = document.getElementById('copyMarkdown');
@@ -208,3 +172,26 @@ function setupMarkdownExport(tab, highlights) {
     setTimeout(() => { label.textContent = 'Copy as Markdown'; }, 1500);
   };
 }
+
+// Ask for a rating once someone has made 10 highlights, until they rate or close it
+const RATE_AFTER = 10;
+
+async function setupRatePrompt() {
+  const prompt = document.getElementById('ratePrompt');
+  const { pageHighlights = {}, ratePrompt } = await chrome.storage.local.get(['pageHighlights', 'ratePrompt']);
+  const total = Object.values(pageHighlights).reduce((n, list) => n + list.length, 0);
+  if (ratePrompt || total < RATE_AFTER) return;
+
+  const rateLink = document.getElementById('rateLink');
+  rateLink.href = REVIEW_URL;
+  prompt.classList.remove('hidden');
+
+  const close = value => {
+    chrome.storage.local.set({ ratePrompt: value }).catch(() => {});
+    prompt.classList.add('hidden');
+  };
+  rateLink.addEventListener('click', () => close('rated'));
+  document.getElementById('rateClose').addEventListener('click', () => close('dismissed'));
+}
+
+setupRatePrompt().catch(error => console.error('Error showing rate prompt:', error));
