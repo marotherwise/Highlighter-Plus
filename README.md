@@ -15,7 +15,7 @@ Highlight a line, refresh the page, and find it again in **All highlights**.
 https://github.com/user-attachments/assets/45f398a9-5f56-4741-a1ad-c5e96a11704e
 
 <p align="center">
-  <a href="https://github.com/sponsors/marotherwise"><img src="docs/highlighter-plus-sponsor.webp" width="730" alt="Sponsor Highlighter Plus on GitHub"></a>
+  <a href="https://github.com/sponsors/marotherwise"><img src="docs/highlighter-plus-sponsor.png" width="730" alt="Sponsor Highlighter Plus on GitHub"></a>
 </p>
 
 ## What it does
